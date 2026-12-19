@@ -44,6 +44,7 @@ export default function TrustSection() {
             alt="Güngör Demir vermisst einen Schlüssel – First Class Key, Sindelfingen"
             width={1400}
             height={2100}
+            loading="lazy"
             sizes="(max-width: 1024px) 0px, 360px"
             className="hidden lg:block h-56 w-[360px] shrink-0 border border-line object-cover"
           />

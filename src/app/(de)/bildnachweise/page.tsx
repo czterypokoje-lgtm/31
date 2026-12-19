@@ -5,7 +5,7 @@ export const metadata = {title: 'Bildnachweise', description: 'Quellen, Urheber 
 
 export default function Page() {
   return <ContentSection title="Bildnachweise"><h1 className="text-heading-3 text-frost">Fotos und Lizenzen</h1>
-    <p>Die Stadtansichten und ergänzenden Servicefotos stammen aus Wikimedia Commons. Die jeweiligen Fotos wurden verkleinert und als WebP gespeichert. In den Seitenköpfen werden sie durch CSS zugeschnitten und abgedunkelt. Die Lizenzangaben gelten für die jeweiligen Fotografien.</p>
+    <p>Die Stadtansichten und ergänzenden Symbolfotos stammen aus Wikimedia Commons. Änderungen und Dateiformate sind je Bild angegeben. In den Seitenköpfen werden Bilder durch CSS zugeschnitten und abgedunkelt. Symbolfotos zeigen beispielhafte Technik und sind keine eigenen Arbeitsaufnahmen. Die Lizenzangaben gelten für die jeweiligen Fotografien.</p>
     <div className="divide-y divide-line">{credits.map(p => <article key={p.kind+p.id} className="py-6">
       <h2 className="text-heading-4 text-frost mb-2">{p.kind==='city'?p.label:'Servicefoto'} – {p.title}</h2>
       <p>Foto: {p.author || 'Gemeinfrei'} · <a className="underline" href={p.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons / Originalquelle</a> · <a className="underline" href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></p>

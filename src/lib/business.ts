@@ -11,23 +11,32 @@ export const business = {
   /** Impressum form for a German sole proprietorship. */
   legalName: "First Class Key – Inhaber Güngör Demir",
 
-  // TODO(owner): confirm the final domain before launch. Every canonical URL,
-  // the sitemap and the schema @id are built from this one value.
-  domain: "firstclasskey.de",
+  // Final domain: the long-standing firstclasskey24.de. Every canonical URL,
+  // the sitemap and the schema @id are built from this one value. The old hosts
+  // (firstclassschluesseldienst.de, schluesseldienst24sindelfingen.de) 301 here
+  // via vercel.json.
+  domain: "firstclasskey24.de",
 
   /** International form — correct for the tel: href and for schema.org. */
   phone: "+49 172 1416144",
   /** National form for on-page display. Shorter, and what a German caller expects to read. */
   phoneDisplay: "0172 1416144",
   phoneHref: "tel:+491721416144",
-  // TODO(owner): confirm this address exists before it ships in the Impressum.
-  email: "info@firstclasskey.de",
+  /** WhatsApp number in wa.me format (same line as the phone). */
+  whatsapp: "491721416144",
+  // The address the live site uses (fc-key.de has working MX records).
+  email: "info@fc-key.de",
   address: {
     street: "Mercedesstraße 12",
     postalCode: "71063",
     city: "Sindelfingen",
   },
   countryCode: "DE",
+
+  /** Google Tag Manager container (GA4 runs inside it). Loaded only after consent. */
+  gtmId: "GTM-TZ8NS4PT",
+  /** Search Console HTML-tag verification, carried over from the live site. */
+  googleVerification: "5jBZxAAgjtSV78PeQjo4nyOONbyzgVhPXMemqep9o-Q",
 
   /**
    * CONFIRMED by the owner 2026-11-01: family business, 15 years.

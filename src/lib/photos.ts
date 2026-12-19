@@ -34,7 +34,7 @@ export const servicePhotos: Record<string, { src: string; alt: string }> = {
     alt: "Hand mit Schlüssel an einem Türschloss",
   },
   "tuer-abgeschlossen": {
-    src: "/demir/schlossarbeit.jpg",
+    src: "/demir/schlossarbeit.webp",
     alt: "Arbeit an einem Türschloss",
   },
   "schluessel-steckt-innen": {

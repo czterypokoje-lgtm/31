@@ -27,7 +27,7 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
   "wohnungstuer-zugefallen": [
     {
       q: "Woran erkenne ich, ob die Tür nur zugefallen ist?",
-      a: "Lässt sich die Klinke normal bewegen und die Tür bleibt trotzdem geschlossen, ist sie in der Regel nur zugefallen. Blockiert die Klinke, wurde zusätzlich abgeschlossen.",
+      a: "Wurde die Tür nur zugezogen und der Schlüssel nicht gedreht, ist sie in der Regel zugefallen. Die Bewegung der Klinke allein zeigt nicht zuverlässig, ob zusätzlich abgeschlossen wurde.",
     },
     {
       q: "Nimmt die Tür bei der Öffnung Schaden?",
@@ -71,7 +71,7 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
   "schluessel-steckt-innen": [
     {
       q: "Warum lässt sich die Tür mit dem Zweitschlüssel nicht öffnen?",
-      a: "Ein innen steckender Schlüssel blockiert den Zylinder. Bei einem gewöhnlichen Doppelzylinder lässt sich dann von außen nicht mehr schließen oder öffnen.",
+      a: "Bei manchen Doppelzylindern kann ein innen steckender Schlüssel die Bedienung von außen blockieren. Ob ein Zweitschlüssel funktioniert, hängt von der Ausführung und der Not- und Gefahrenfunktion ab.",
     },
     {
       q: "Was ist eine Not- und Gefahrenfunktion?",
@@ -79,7 +79,7 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
     },
     {
       q: "Ist die Tür zusätzlich abgeschlossen?",
-      a: "Das hängt davon ab, ob der innen steckende Schlüssel gedreht wurde. Steht er gerade, ist die Tür meist nur zugefallen; wurde er gedreht, ist zusätzlich abgeschlossen.",
+      a: "Entscheidend ist, ob die Tür zuletzt mit dem Schlüssel abgeschlossen wurde. Nennen Sie die Stellung des innen steckenden Schlüssels und Ihre Beobachtungen; die Stellung allein erlaubt keine sichere Beurteilung.",
     },
     {
       q: "Bleibt der Zylinder erhalten?",
@@ -159,7 +159,7 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
   "schluessel-nachmachen": [
     {
       q: "Was muss ich zum Nachmachen mitbringen?",
-      a: "Den Originalschlüssel. Bei Schlüsseln mit Sicherungskarte – häufig bei Schließanlagen – zusätzlich diese Karte und einen Ausweis, sonst ist eine Anfertigung nicht zulässig.",
+      a: "Den Originalschlüssel. Bei Schlüsseln mit Sicherungskarte – häufig bei Schließanlagen – zusätzlich diese Karte und einen Ausweis. Die erforderlichen Nachweise klären wir vor der Anfertigung.",
     },
     {
       q: "Kann jeder Schlüssel kopiert werden?",
@@ -176,6 +176,136 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
     {
       q: "Lohnt sich ein Zweitschlüssel überhaupt?",
       a: "In aller Regel ja. Ein Ersatzschlüssel bei Nachbarn oder Verwandten kostet einen Bruchteil dessen, was eine Türöffnung nach dem Aussperren verursacht.",
+    },
+  ],
+  autooeffnung: [
+    {
+      q: "Welche Angaben benötigen Sie zur Autoöffnung?",
+      a: "Nennen Sie Marke, Modell, Baujahr und den genauen Standort. Teilen Sie mit, wo der Schlüssel liegt und ob ein Defekt am Schloss bekannt ist.",
+    },
+    {
+      q: "Was kostet eine Autoöffnung?",
+      a: "Die Autoöffnung beginnt ab 159 €. Fahrzeug, Schließsystem, Zugangssituation, Anfahrt und Einsatzzeit bestimmen den Gesamtpreis, der vor dem Auftrag besprochen wird.",
+    },
+    {
+      q: "Welche Nachweise brauche ich?",
+      a: "Halten Sie einen Ausweis und einen Nachweis Ihrer Berechtigung am Fahrzeug bereit. Sind die Fahrzeugpapiere eingeschlossen, klären Sie das bereits am Telefon.",
+    },
+    {
+      q: "Bleibt das Fahrzeug unbeschädigt?",
+      a: "Ziel ist eine schonende Öffnung. Welche Methode möglich ist, hängt vom Fahrzeug und Schließsystem ab. Das Vorgehen wird vor Arbeitsbeginn besprochen.",
+    },
+    {
+      q: "Ist ein neuer Autoschlüssel enthalten?",
+      a: "Nein. Die Autoöffnung betrifft den Zugang zum Fahrzeug. Schlüsselanfertigung, Programmierung und Reparaturen sind separate Leistungen und nicht im Öffnungspreis enthalten.",
+    },
+  ],
+  autoschluessel: [
+    {
+      q: "Kann jeder Autoschlüssel nachgemacht werden?",
+      a: "Die Machbarkeit hängt von Marke, Modell, Baujahr und Schlüsselsystem ab. Wir prüfen, ob Rohling und Programmierung für Ihr Fahrzeug unterstützt werden, bevor Sie den Auftrag erteilen.",
+    },
+    {
+      q: "Muss das Fahrzeug zur Programmierung mitkommen?",
+      a: "Das hängt vom System ab. Nennen Sie Fahrzeugdaten und vorhandene Schlüssel bei der Terminvereinbarung; wir klären dann Fahrzeugstandort und benötigte Unterlagen.",
+    },
+    {
+      q: "Was gilt bei vollständigem Schlüsselverlust?",
+      a: "Ein vollständiger Verlust erfordert eine andere Vorbereitung als ein Zweitschlüssel. Die Berechtigung am Fahrzeug, das Schließsystem und mögliche Arbeitsschritte werden vorab geprüft.",
+    },
+    {
+      q: "Ist ein mechanischer Schlüssel schon ein vollständiger Ersatz?",
+      a: "Nicht immer. Bei Fahrzeugen mit Wegfahrsperre oder Funk können zusätzlich Codierung und Programmierung erforderlich sein. Der vereinbarte Umfang wird vor Beginn erklärt.",
+    },
+  ],
+  schlosswechsel: [
+    {
+      q: "Was ist der Unterschied zwischen Schloss und Zylinder?",
+      a: "Der Zylinder nimmt den Schlüssel auf. Das Einsteckschloss bewegt Falle und Riegel. Ein Zylindertausch ist deshalb nicht dasselbe wie der Austausch des gesamten Schlosses.",
+    },
+    {
+      q: "Was umfasst der Standard-Zylindertausch?",
+      a: "Der Einstiegspreis von 89 € umfasst einen Standard-Sicherheitszylinder und die übliche Montage. Sondermaße, Schutzbeschläge und weitere Teile werden gesondert angeboten; Anfahrt und Termin werden vorab abgestimmt.",
+    },
+    {
+      q: "Welche Maße werden benötigt?",
+      a: "Wichtig sind die Zylinderlänge von der Schraubenmitte nach innen und außen, die Bauform und die gewünschte Schließfunktion. Wir prüfen diese Angaben vor dem Einbau.",
+    },
+    {
+      q: "Ist nach Schlüsselverlust immer ein Austausch nötig?",
+      a: "Das wird anhand des Sicherheitsrisikos und des vorhandenen Systems entschieden. Bei gemeinschaftlichen Schließanlagen wird die Verwaltung vor einer Änderung einbezogen.",
+    },
+  ],
+  mehrfachverriegelung: [
+    {
+      q: "Woran erkenne ich eine Mehrfachverriegelung?",
+      a: "Mehrere Schließpunkte greifen entlang der Tür in den Rahmen. Bei geöffneter Tür ist häufig eine längere Schließleiste erkennbar; Herstellerangaben helfen bei der Zuordnung.",
+    },
+    {
+      q: "Muss eine klemmende Verriegelung komplett ersetzt werden?",
+      a: "Nicht zwingend. Zuerst werden Türstellung, Griff, Getriebe und Schließpunkte geprüft. Reparatur und Ersatz hängen vom Fehlerbild und der Teileverfügbarkeit ab.",
+    },
+    {
+      q: "Was sollte ich bei einer blockierten Tür tun?",
+      a: "Vermeiden Sie Gewalt an Schlüssel und Griff. Nennen Sie beim Anruf, ob die Tür offen oder geschlossen ist und seit wann die Störung besteht.",
+    },
+    {
+      q: "Sind alle Ersatzteile sofort verfügbar?",
+      a: "Das kann erst nach Identifikation von Hersteller und Bauform geklärt werden. Verfügbarkeit, mögliche Alternativen und Kosten werden vor einer Bestellung besprochen.",
+    },
+  ],
+  schliessanlagen: [
+    {
+      q: "Was wird für die Planung einer Schließanlage benötigt?",
+      a: "Türanzahl, Zylindermaße, Schlüsselanzahl und die gewünschten Zugangsrechte. Daraus entsteht ein Schließplan als Grundlage für das Angebot.",
+    },
+    {
+      q: "Kann ein Schlüssel mehrere Türen öffnen?",
+      a: "Ja, eine Anlage kann ausgewählte Türen einem Schlüssel zuordnen und andere Bereiche trennen. Welche Kombination sinnvoll ist, wird im Schließplan festgelegt.",
+    },
+    {
+      q: "Kann eine bestehende Anlage erweitert werden?",
+      a: "Das hängt vom Hersteller, System und vorhandenen Schließplan ab. Systembezeichnung und gegebenenfalls Sicherungskarte werden vor einer Nachbestellung geprüft.",
+    },
+    {
+      q: "Wie werden Nachbestellungen geregelt?",
+      a: "Zuständige Personen und erforderliche Nachweise werden bei der Planung festgelegt. Bei geschützten Systemen gelten die Freigabeverfahren des jeweiligen Herstellers.",
+    },
+  ],
+  einbruchschutz: [
+    {
+      q: "Reicht ein neuer Zylinder als Einbruchschutz?",
+      a: "Nicht immer. Rahmen, Beschlag, Türblatt und Fenster können weitere Schwachstellen haben. Sinnvoll ist die gemeinsame Prüfung der vorhandenen Bauteile.",
+    },
+    {
+      q: "Können Türen und Fenster nachgerüstet werden?",
+      a: "Die Eignung hängt von Bauart, Zustand und Nutzung ab. Geeignete Zusatzsicherungen und der Montageaufwand werden vor einem Angebot geprüft.",
+    },
+    {
+      q: "Was ist bei einer Mietwohnung zu beachten?",
+      a: "Klären Sie erforderliche Freigaben für bauliche Änderungen mit Eigentümer oder Verwaltung, bevor Sicherungen montiert werden.",
+    },
+    {
+      q: "Wie entsteht der Preis für eine Nachrüstung?",
+      a: "Vorhandene Bauteile, ausgewählte Produkte und Montageumfang bestimmen den Preis. Material und Arbeitsleistung werden vor Beginn abgestimmt.",
+    },
+  ],
+  sicherheitstechnik: [
+    {
+      q: "Welche elektronische Zutrittslösung passt zu meinem Gebäude?",
+      a: "Das hängt von Türtechnik, Nutzerzahl, Stromversorgung und gewünschten Zugangsrechten ab. Die Voraussetzungen werden vor einer Systemauswahl geprüft.",
+    },
+    {
+      q: "Kann eine bestehende Anlage weiterverwendet werden?",
+      a: "Kompatibilität und Zustand werden am vorhandenen System geprüft. Eine Integration kann erst nach Kenntnis der Komponenten und Schnittstellen zugesagt werden.",
+    },
+    {
+      q: "Was passiert bei Stromausfall?",
+      a: "Das Verhalten hängt vom gewählten System und der Installation ab. Stromversorgung, Notzugang und sichere Nutzung werden bei der Planung ausdrücklich abgestimmt.",
+    },
+    {
+      q: "Gehört die Einweisung zum Auftrag?",
+      a: "Einrichtung, Funktionsprüfung, Bedienung und die Zuständigkeit für spätere Änderungen werden im konkreten Leistungsumfang vereinbart.",
     },
   ],
 };
@@ -196,5 +326,23 @@ export function cityServiceFaq(location: Location, slug: ServiceSlug, cityItem: 
   ];
 }
 
+/** Order of the service blocks on /faq/, as on the live site. */
+const faqPageOrder: ServiceSlug[] = [
+  "autoschluessel",
+  "schlosswechsel",
+  "mehrfachverriegelung",
+  "schliessanlagen",
+  "einbruchschutz",
+  "sicherheitstechnik",
+  "autooeffnung",
+  "wohnungstuer-zugefallen",
+  "tuer-abgeschlossen",
+  "schluessel-steckt-innen",
+  "schloss-defekt",
+  "schluessel-verloren",
+  "schluessel-abgebrochen",
+  "schluessel-nachmachen",
+];
+
 /** Every answer on the site, for the /faq/ page. */
-export const allFaq: FaqItem[] = [...generalFaq, ...Object.values(serviceFaq).flat()];
+export const allFaq: FaqItem[] = [...generalFaq, ...faqPageOrder.flatMap((slug) => serviceFaq[slug])];

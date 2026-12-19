@@ -1,34 +1,12 @@
-'use client';
-
 import Link from 'next/link';
 import { SITE_CONFIG } from './agConfig';
 import styles from './Hero.module.css';
-import { motion, type Variants } from 'framer-motion';
 
 interface HeroProps {
   city?: string;
+  /** Base path without extension; -828.webp and -1800.webp variants must exist. */
   heroImage?: string;
 }
-
-const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const fadeUpVariant: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', damping: 20, stiffness: 100 },
-  },
-};
 
 export default function Hero({ city, heroImage }: HeroProps) {
   const displayCity = city ?? 'Sindelfingen';
@@ -37,63 +15,52 @@ export default function Hero({ city, heroImage }: HeroProps) {
     <section className={styles.hero}>
       <div className={styles.bg}>
         {heroImage && (
-          <motion.div
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.8, ease: 'easeOut' }}
-            className={styles.bgImage}
-            style={{ backgroundImage: `url(${heroImage})` }}
-            aria-hidden="true"
+          // Plain <img> with srcset: the hero photo is the LCP element, so it is
+          // rendered visible from the first paint instead of fading in.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`${heroImage}-1800.webp`}
+            srcSet={`${heroImage}-828.webp 828w, ${heroImage}-1800.webp 1800w`}
+            sizes="100vw"
+            alt="Türöffnung an einer Wohnungstür durch First Class Key"
+            fetchPriority="high"
+            className={`${styles.bgImage} h-full w-full object-cover`}
           />
         )}
         <div className={styles.bgOverlay} />
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className={styles.badge}
-        aria-label="Anfrage zur Türöffnung"
-      >
+      <div className={styles.badge} aria-label="Anfrage zur Türöffnung">
         <span className={styles.liveDot} aria-hidden="true" />
-        {`Anfrage zur Türöffnung in ${displayCity}`}
-      </motion.div>
+        {`Schlüsseldienst & Sicherheitstechnik in ${displayCity}`}
+      </div>
 
       <div className={styles.content}>
-        <motion.div
-          className={styles.bottomGrid}
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-        >
-          {/* line-height .95, not the module's .85: uppercase Ä/Ö/Ü clip at .85. */}
-          <motion.h1 variants={fadeUpVariant} className={styles.heading} style={{ lineHeight: 0.95 }}>
-            {/* Soft hyphen: the module sets overflow-wrap:break-word, which otherwise
-                splits "WOHNUNGSTÜR" mid-word as "WOHNUNGSTÜ / R". */}
-            Wohnungs&shy;tür zu?<br />Hilfe beim Öffnen.
-          </motion.h1>
+        <div className={styles.bottomGrid}>
+          {/* line-height .95, not the module's .85: uppercase Ä/Ö/Ü clip at .85.
+              Soft hyphen: the module sets overflow-wrap:break-word, which otherwise
+              splits long uppercase words mid-word. */}
+          <h1
+            className={`${styles.heading} min-[992px]:!text-[min(8.4vw,9rem)]`}
+            style={{ lineHeight: 0.95 }}
+          >
+            Schlüssel&shy;dienst in<br />
+            {displayCity}.
+          </h1>
           <div className={styles.descWrapper}>
-            <motion.div variants={fadeUpVariant} className={styles.descInner}>
+            <div className={styles.descInner}>
               <p className={styles.desc}>
-                Zugefallene Tür, abgeschlossenes Schloss oder Schlüssel innen steckend – in{' '}
-                {displayCity} und Umgebung. Verfügbarkeit, Anfahrt und Kosten werden am Telefon
-                besprochen.
+                {`Ihr Schlüsseldienst in ${displayCity}: Türöffnung, Autoöffnung, Schlüsselservice und Sicherheitstechnik. Verfügbarkeit, Anfahrt und Gesamtpreis besprechen wir vor dem Auftrag.`}
               </p>
               <Link href="/kontakt" className={styles.ctaLink}>
                 Türöffnung anfragen
               </Link>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        className={styles.phoneContainer}
-        initial={{ opacity: 0, y: '100%' }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8, type: 'spring', bounce: 0.2 }}
-      >
+      <div className={styles.phoneContainer}>
         {/*
           The module's clamp(6.5rem, 24vw, 24rem) is tuned to the Dutch number's length;
           at 24vw this string renders ~115vw wide and gets clipped by the container's
@@ -105,12 +72,12 @@ export default function Hero({ city, heroImage }: HeroProps) {
         <a
           href={SITE_CONFIG.phoneHref}
           className={styles.phoneNumber}
-          style={{ fontSize: "17.8vw" }}
+          style={{ fontSize: '17.8vw' }}
           aria-label={`Jetzt anrufen: ${SITE_CONFIG.phoneDisplay}`}
         >
           {SITE_CONFIG.phoneDisplay}
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

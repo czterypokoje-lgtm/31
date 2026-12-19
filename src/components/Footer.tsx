@@ -2,6 +2,7 @@ import Link from "next/link";
 import { business } from "@/lib/business";
 import { services } from "@/data/lockout";
 import { locations } from "@/data/locations";
+import { ConsentSettings } from "@/components/Consent";
 
 export function Footer() {
   return (
@@ -98,6 +99,7 @@ export function Footer() {
             <Link href="/datenschutz/" className="hover:text-mist">
               Datenschutz
             </Link>
+            <ConsentSettings />
           </div>
         </div>
       </div>

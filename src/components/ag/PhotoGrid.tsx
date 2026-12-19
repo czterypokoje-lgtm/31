@@ -3,22 +3,22 @@ import styles from './PhotoGrid.module.css';
 
 const PHOTOS = [
   {
-    image: '/demir/tueroeffnung.jpg',
+    image: '/demir/tueroeffnung.webp',
     caption: 'Türöffnung bei zugefallener oder verriegelter Tür',
     href: '/leistungen/wohnungstuer-zugefallen/',
   },
   {
-    image: '/demir/schlossarbeit.jpg',
-    caption: 'Arbeit am Türschloss vor Ort',
-    href: '/leistungen/tuer-abgeschlossen/',
+    image: '/demir/schlossarbeit.webp',
+    caption: 'Arbeit an der Elektronik eines Fahrzeugschlüssels',
+    href: '/leistungen/autoschluessel/',
   },
   {
-    image: '/demir/schliesszylinder.jpg',
-    caption: 'Schließzylinder als Beispiel für eine Bauform',
+    image: '/demir/schluessel-vermessen.webp',
+    caption: 'Vermessen eines Schließzylinders vor dem Austausch',
     href: '/schliesszylinder/',
   },
   {
-    image: '/demir/werkstatt.jpg',
+    image: '/demir/werkstatt.webp',
     caption: 'Werkstatt und Arbeitsumfeld von First Class Key',
     href: '/ueber-uns/',
   },

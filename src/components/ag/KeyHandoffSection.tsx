@@ -7,13 +7,15 @@ export default function KeyHandoffSection() {
     <section className="border-t border-line bg-navy-surface px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2 lg:items-center">
         <FadeIn>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+          <div className="overflow-hidden rounded-sm">
             <Image
               src="/demir/gallery-door.webp"
               alt="Geöffnete Wohnungstür nach der Türöffnung"
-              fill
+              width={1600}
+              height={2400}
               sizes="500px"
-              className="object-cover"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
             />
           </div>
         </FadeIn>

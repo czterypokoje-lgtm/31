@@ -1,0 +1,112 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "https://firstclasskey24.de/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(schluesseldienst24sindelfingen|missionvision|team|referenzen).html",
+      "destination": "https://firstclasskey24.de/ueber-uns/",
+      "statusCode": 301
+    },
+    {
+      "source": "/notservicesindelfingen.html",
+      "destination": "https://firstclasskey24.de/tueroeffnung/sindelfingen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/schluesselduplikate.html",
+      "destination": "https://firstclasskey24.de/leistungen/schluessel-nachmachen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/schlossreparatur.html",
+      "destination": "https://firstclasskey24.de/leistungen/schloss-defekt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/zylinderwechsel.html",
+      "destination": "https://firstclasskey24.de/schliesszylinder/",
+      "statusCode": 301
+    },
+    {
+      "source": "/autooeffnung.html",
+      "destination": "https://firstclasskey24.de/leistungen/autooeffnung/",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoschluesseldienste.html",
+      "destination": "https://firstclasskey24.de/leistungen/autoschluessel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eibruchschutz-beratung.html",
+      "destination": "https://firstclasskey24.de/leistungen/einbruchschutz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sicherheitsloesungen.html",
+      "destination": "https://firstclasskey24.de/leistungen/sicherheitstechnik/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(notfallboardup|tresoroeffnung).html",
+      "destination": "https://firstclasskey24.de/leistungen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/form/view.php",
+      "destination": "https://firstclasskey24.de/kontakt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/demir/:img(guengoer-demir|schliesszylinder|schlossarbeit|tueroeffnung|werkstatt).jpg",
+      "destination": "https://firstclasskey24.de/demir/:img.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/(kontaktformular|contact-us|terminvereinbarung|anfahrt).html",
+      "destination": "https://firstclasskey24.de/kontakt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/impressum.html",
+      "destination": "https://firstclasskey24.de/impressum/",
+      "statusCode": 301
+    },
+    {
+      "source": "/datenschutz.html",
+      "destination": "https://firstclasskey24.de/datenschutz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tueroeffnung/:stadt(mannheim|karlsruhe|freiburg-im-breisgau|heidelberg|heilbronn|ulm|pforzheim|reutlingen)/:dienst(autooeffnung|autoschluessel|einbruchschutz|mehrfachverriegelung|schliessanlagen|schloss-defekt|schlosswechsel|schluessel-abgebrochen|schluessel-nachmachen|schluessel-steckt-innen|schluessel-verloren|sicherheitstechnik|tuer-abgeschlossen|wohnungstuer-zugefallen)/",
+      "destination": "https://firstclasskey24.de/leistungen/:dienst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?(schluesseldienst24sindelfingen|firstclassschluesseldienst)\\.de"
+        }
+      ],
+      "destination": "https://firstclasskey24.de/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.firstclasskey24\\.de"
+        }
+      ],
+      "destination": "https://firstclasskey24.de/:path",
+      "statusCode": 301
+    }
+  ]
+}

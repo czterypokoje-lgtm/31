@@ -6,7 +6,7 @@ import { breadcrumbSchema, crumb } from "@/lib/schema";
 
 export const metadata = {
   // The layout template appends " | First Class Key", so don't repeat it here.
-  title: "Über uns – Familienbetrieb aus Sindelfingen",
+  title: "Über uns – Familienbetrieb Sindelfingen",
   description:
     "First Class Key ist ein Familienbetrieb aus Sindelfingen – seit 15 Jahren. Inhaber Güngör Demir öffnet Haus- und Wohnungstüren in der Region Stuttgart.",
   alternates: { canonical: "/ueber-uns/" },
@@ -17,8 +17,14 @@ export const metadata = {
 const facts = [
   { figure: `${business.familyBusinessYears}`, label: "Jahre Familienbetrieb" },
   { figure: business.address.city, label: "Geschäftsanschrift" },
-  { figure: `${services.length}`, label: "Beschriebene Fälle" },
+  { figure: `${services.length}`, label: "Leistungen" },
   { figure: "Türöffnung", label: "Arbeitsschwerpunkt" },
+];
+
+const gallery = [
+  { src: "/demir/storefront.webp", caption: "Unser Ladengeschäft in Sindelfingen" },
+  { src: "/demir/schluesselfraese.webp", caption: "Schlüsselfertigung in der Werkstatt" },
+  { src: "/demir/auto-oeffnung-werkzeug.webp", caption: "Werkzeug für die Arbeit am Fahrzeug" },
 ];
 
 export default function Page() {
@@ -40,10 +46,10 @@ export default function Page() {
           </h1>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
-            <blockquote className="border-l-2 border-signal-orange pl-6 text-heading-3 text-frost">
-              „Wer bei mir anruft, steht meistens vor der eigenen Tür und möchte zwei Dinge wissen:
-              Geht sie auf, und was kostet das?“
-            </blockquote>
+            <p className="border-l-2 border-signal-orange pl-6 text-heading-3 text-frost">
+              Tür zu, Schlüssel weg? Wir besprechen mit Ihnen, wie sich die Tür öffnen lässt und
+              mit welchen Kosten Sie rechnen müssen.
+            </p>
             <div className="space-y-4 text-body text-mist">
               <p>
                 {business.name} ist ein Familienbetrieb aus Sindelfingen und seit{" "}
@@ -64,12 +70,8 @@ export default function Page() {
                 danach über Anfahrt und Kosten gesprochen.
               </p>
               <p>
-                Die Fotos auf dieser Website zeigen Güngör Demir und Arbeiten aus seinem
-                Arbeitsumfeld. Stadtansichten stammen aus Wikimedia Commons und sind unter{" "}
-                <a href="/bildnachweise/" className="underline hover:text-frost">
-                  Bildnachweise
-                </a>{" "}
-                einzeln belegt.
+                Die folgenden Betriebsfotos zeigen Güngör Demir und Arbeiten aus seinem
+                Arbeitsumfeld.
               </p>
             </div>
           </div>
@@ -84,6 +86,7 @@ export default function Page() {
             alt="Güngör Demir, Inhaber von First Class Key, in seiner Werkstatt in Sindelfingen"
             width={1400}
             height={2100}
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, 420px"
             className="w-full border border-line object-cover"
           />
@@ -112,6 +115,28 @@ export default function Page() {
               <p className="text-eyebrow text-mist mt-2">{f.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-eyebrow text-signal-orange">Einblicke</p>
+          <h2 className="text-heading-2 text-frost mt-2">Laden, Werkstatt und Arbeitsalltag.</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {gallery.map((g) => (
+              <figure key={g.src} className="overflow-hidden border border-line bg-navy-surface">
+                <Image
+                  src={g.src}
+                  alt={g.caption}
+                  width={720}
+                  height={540}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <figcaption className="p-4 text-body-small text-mist">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

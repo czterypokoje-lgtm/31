@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { locations, getLocation, neighbouring } from "@/data/locations";
 import { getEditorial } from "@/data/editorial";
-import { services } from "@/data/lockout";
+import { services, hasCityPages } from "@/data/lockout";
 import { generalFaq } from "@/data/faq";
 import { cityPhotos } from "@/lib/photos";
 import { priceLabel } from "@/lib/pricing";
@@ -21,7 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ stadt: st
   const { stadt } = await params;
   const e = getEditorial(stadt);
   return {
-    title: e?.title.replace(" | First Class Key", ""),
+    // "Schlüsseldienst {Stadt}" is what people search for. Sindelfingen keeps its
+    // "Türöffnung" title so it does not compete with the home page.
+    title:
+      stadt === "sindelfingen"
+        ? e?.title.replace(" | First Class Key", "")
+        : e?.title.replace(/^Türöffnung (.+?)( am Neckar| im Breisgau)? anfragen \| First Class Key$/, "Schlüsseldienst $1 – Türöffnung"),
     description: e?.description,
     alternates: { canonical: `/tueroeffnung/${stadt}/` },
     robots: { index: !(e?.noindex ?? true), follow: true },
@@ -70,7 +75,7 @@ export default async function Page({ params }: { params: Promise<{ stadt: string
           build generated "Türöffnung in {city}" and left this unused. */}
       <ServiceHero
         headline={e.h1}
-        sub={e.description}
+        sub={e.heroSub}
         image={photo.src}
         imageAlt={photo.alt}
         stats={[
@@ -132,7 +137,7 @@ export default async function Page({ params }: { params: Promise<{ stadt: string
               // Counter services have no city×service page — nobody drives to
               // another city for a key copy — so they link to the service page.
               href={
-                l.indexed && s.isCallout
+                l.indexed && hasCityPages(s)
                   ? `/tueroeffnung/${l.slug}/${s.slug}/`
                   : `/leistungen/${s.slug}/`
               }

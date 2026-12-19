@@ -55,6 +55,7 @@ export default function TimeLine() {
             alt="Güngör Demir fertigt in der Werkstatt in Sindelfingen einen Schlüssel an"
             width={1400}
             height={2100}
+            loading="lazy"
             sizes="(max-width: 900px) 0px, 300px"
             className="hidden lg:block h-48 w-[300px] shrink-0 border border-line object-cover"
           />

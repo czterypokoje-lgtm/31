@@ -142,11 +142,11 @@ const introTemplates: ((city: string, district: string, dat: string, akk: string
   (city, district, _dat, akk) =>
     `Wenn Sie in ${city} vor der eigenen Tür stehen, ist die erste Frage immer dieselbe: Ist die Tür nur zugefallen oder zusätzlich abgeschlossen? Beschreiben Sie am Telefon Ihre Situation und die genaue Adresse – das hilft bei der Einschätzung, wenn es um ${akk} geht, in ${district} genauso wie anderswo.`,
   (city, district, dat, _akk, km) =>
-    `Sie stehen in ${city} vor ${dat}? Die Geschäftsanschrift von First Class Key liegt in Sindelfingen, rund ${km} Kilometer entfernt. Ob und wann eine Anfahrt nach ${city} – etwa nach ${district} – möglich ist, wird für Ihre Anfrage telefonisch geklärt.`,
+    `Sie benötigen Unterstützung bei ${dat} in ${city}? Die Geschäftsanschrift von First Class Key liegt in Sindelfingen, rund ${km} Kilometer entfernt. Ob und wann eine Anfahrt nach ${city} – etwa nach ${district} – möglich ist, wird für Ihre Anfrage telefonisch geklärt.`,
   (city, district, _dat, akk) =>
     `Für ${akk} in ${city} kommt es auf den Türzustand an. Nennen Sie bitte Ihre vollständige Adresse in ${city}, ob Haus- oder Wohnungstür betroffen ist und ob ein Schlüssel noch innen steckt. Das gilt für ${district} genauso wie für die übrigen Stadtteile.`,
   (city, _district, dat, _akk, km) =>
-    `Sie brauchen Hilfe bei ${dat} in ${city}? Zwischen Sindelfingen und ${city} liegen ca. ${km} Kilometer. Verfügbarkeit, Anfahrt und der voraussichtliche Gesamtaufwand werden vor dem Auftrag besprochen – feste Zusagen zu Ankunftszeiten gibt es hier bewusst nicht.`,
+    `Sie brauchen Hilfe bei ${dat} in ${city}? Zwischen Sindelfingen und ${city} liegen ca. ${km} Kilometer. Verfügbarkeit, Anfahrt und der voraussichtliche Gesamtaufwand werden vor dem Auftrag besprochen – den möglichen Termin stimmen wir telefonisch mit Ihnen ab.`,
 ];
 
 const whyTemplates: ((city: string, dat: string, akk: string, km: number) => string)[] = [

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { services } from "@/data/lockout";
+import { services, hasCityPages } from "@/data/lockout";
 import { indexedLocations } from "@/data/locations";
 import { business } from "@/lib/business";
 
@@ -29,11 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityPaths = indexedLocations.map((l) => `/tueroeffnung/${l.slug}`);
 
   const cityServicePaths = indexedLocations.flatMap((l) =>
-    services.filter((s) => s.isCallout).map((s) => `/tueroeffnung/${l.slug}/${s.slug}`)
+    services.filter(hasCityPages).map((s) => `/tueroeffnung/${l.slug}/${s.slug}`)
   );
 
   return [...staticPaths, ...servicePaths, ...cityPaths, ...cityServicePaths].map((path) => ({
+    // No lastModified: a build-time date on every URL tells Google nothing and
+    // teaches it to ignore our lastmod values.
     url: `${base}${path}/`.replace(/\/\/$/, "/"),
-    lastModified: new Date(),
   }));
 }

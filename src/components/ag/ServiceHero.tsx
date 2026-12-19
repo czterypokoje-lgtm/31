@@ -21,19 +21,19 @@ export function ServiceHero({ headline, sub, image, imageAlt = "", stats }: Serv
   return (
     <section className={styles.hero}>
       <motion.div
-        initial={{ opacity: 0, scale: 1.05 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.8, ease: "easeOut" }}
         className={styles.bgImage}
       >
-        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={image} alt={imageAlt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
       </motion.div>
       <div className={styles.bgOverlay} />
 
       <div className={styles.content}>
         <div className={styles.bottomGrid}>
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, type: "spring", bounce: 0.2 }}
             className={styles.heading}
@@ -46,7 +46,7 @@ export function ServiceHero({ headline, sub, image, imageAlt = "", stats }: Serv
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, type: "spring", bounce: 0.2 }}
             className={styles.descWrapper}
@@ -57,7 +57,7 @@ export function ServiceHero({ headline, sub, image, imageAlt = "", stats }: Serv
                 {`Anrufen ${business.phone}`}
               </a>
               <Link href="/kontakt" className={styles.secondaryButton}>
-                Türöffnung anfragen
+                Anfrage besprechen
               </Link>
             </div>
           </motion.div>
@@ -66,7 +66,7 @@ export function ServiceHero({ headline, sub, image, imageAlt = "", stats }: Serv
 
       {stats && stats.length > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className={styles.statsRow}

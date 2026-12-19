@@ -22,8 +22,8 @@ export function localBusinessSchema() {
     foundingDate: `${business.familyBusinessSince}`,
     telephone: business.phoneHref.replace("tel:", ""),
     email: business.email,
-    url,
-    image: `${url}/demir/tueroeffnung.jpg`,
+    url: `${url}/`,
+    image: `${url}/demir/tueroeffnung.webp`,
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.street,

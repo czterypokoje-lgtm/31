@@ -23,16 +23,17 @@ export function CityHubHero({
   return (
     <section className={styles.hero}>
       <motion.div
-        initial={{ opacity: 0, scale: 1.05 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.8, ease: "easeOut" }}
         className={styles.bgImage}
       >
         <Image
           src="/demir/werkstatt-schluesselwand.webp"
-          alt=""
+          alt="Güngör Demirs Werkstatt in Sindelfingen mit der Schlüsselwand voller Rohlinge"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />
@@ -40,7 +41,7 @@ export function CityHubHero({
       <div className={styles.bgOverlay} />
 
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.3 }}
         className={styles.topBar}
@@ -53,7 +54,7 @@ export function CityHubHero({
 
       <div className={styles.content}>
         <motion.div
-          initial="hidden"
+          initial={false}
           animate="show"
           variants={{
             hidden: { opacity: 0 },
@@ -98,7 +99,7 @@ export function CityHubHero({
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: "100%" }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8, type: "spring", bounce: 0.2 }}
         className={styles.statsRow}
