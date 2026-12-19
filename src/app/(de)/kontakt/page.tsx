@@ -3,12 +3,14 @@ import Link from "next/link";
 import { business } from "@/lib/business";
 import { pricing } from "@/lib/pricing";
 import { MapConsent } from "@/components/MapConsent";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { whatsappHref } from "@/lib/contact";
 import { breadcrumbSchema, crumb } from "@/lib/schema";
 
 export const metadata = {
   title: "Kontakt und Anfahrt",
   description:
-    "Türöffnung bei First Class Key anfragen: Telefonnummer, Geschäftsanschrift in Sindelfingen und was Sie beim Anruf bereithalten sollten.",
+    "First Class Key in Sindelfingen kontaktieren: Telefon, WhatsApp-Anfrage, Geschäftsanschrift Mercedesstraße 12 und was Sie beim Anruf bereithalten sollten.",
   alternates: { canonical: "/kontakt/" },
 };
 
@@ -18,6 +20,8 @@ const sayThis = [
   "Ob die Tür nur zugefallen oder zusätzlich abgeschlossen wurde",
   "Ob ein Schlüssel von innen im Schloss steckt",
   "Ob das Schloss hakt, blockiert oder ein Schlüssel abgebrochen ist",
+  "Bei Fahrzeugen: Marke, Modell, Baujahr und vorhandene Schlüssel",
+  "Bei Sicherheitstechnik: Hersteller, Modell und das konkrete Anliegen",
 ];
 
 export default function Page() {
@@ -33,10 +37,11 @@ export default function Page() {
 
       <section className="relative flex min-h-[70vh] flex-col justify-end border-b border-line px-4 pt-24 pb-10 sm:px-6">
         <Image
-          src="/demir/guengoer-demir.jpg"
+          src="/demir/guengoer-demir.webp"
           alt="Güngör Demir"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover brightness-[0.45]"
         />
@@ -53,8 +58,8 @@ export default function Page() {
             vorbei&shy;kommen.
           </h1>
           <p className="text-lead text-mist mt-6 max-w-xl md:ml-auto md:text-right">
-            Bei einer Türöffnung geht es am schnellsten per Telefon: Sie beschreiben den
-            Türzustand, danach lassen sich Anfahrt, Aufwand und Gesamtpreis besprechen.
+            Beschreiben Sie Ihr Anliegen am Telefon: Türöffnung, Schlüsselservice, Fahrzeug oder
+            Sicherheitstechnik. So lassen sich Termin, Anfahrt und Gesamtpreis besprechen.
           </p>
 
           <div className="mt-10 grid gap-6 border-t border-frost/15 pt-6 sm:grid-cols-2">
@@ -97,6 +102,20 @@ export default function Page() {
                 bei {pricing.entryFrom} {pricing.symbol}; was Ihr Einsatz insgesamt kostet, hängt
                 vom Türzustand ab und wird vor dem Auftrag besprochen.
               </p>
+              <p className="text-body text-mist mt-4">
+                Zweite Nummer:{" "}
+                <a href={business.phone2Href} className="text-frost !underline">
+                  {business.phone2Display}
+                </a>
+              </p>
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center justify-center rounded-sm border border-line-strong bg-navy-raised px-6 py-3 text-frost text-label font-semibold transition-colors hover:border-frost"
+              >
+                WhatsApp
+              </a>
             </div>
 
             <div>
@@ -119,6 +138,7 @@ export default function Page() {
           </div>
 
           <div className="space-y-8">
+            <EnquiryForm />
             <div className="rounded-sm border border-line bg-navy-surface p-6">
               <h2 className="text-heading-3 text-frost mb-4">Anschrift</h2>
               <address className="text-body text-mist not-italic">

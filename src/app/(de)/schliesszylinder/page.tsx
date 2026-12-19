@@ -1,16 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cylinderPhotos } from "@/lib/photos";
+import credits from "@/../data/photo-credits.json";
 import { CylinderContent } from "@/components/CylinderContent";
 import { CtaBand } from "@/components/CtaBand";
 import { breadcrumbSchema, crumb } from "@/lib/schema";
 
 export const metadata = {
-  title: "Schließzylinder: ABUS D6X, DOM ix TwinStar, EVVA 4KS",
+  title: "Schließzylinder tauschen: Typen und Maße",
   description:
     "Was bei einem Zylindertausch zählt: Länge, Bauform und Schließfunktion. Beispiele für Zylindertypen, die bei einer Türöffnung vorkommen können.",
   alternates: { canonical: "/schliesszylinder/" },
 };
+
+// The four photos the live page shows, in its order. The Europrofil padlock photo is
+// no longer used here; the Janus cylinder (also the steckt-innen hero) leads instead.
+const photoSrcs = [
+  "/photos/services/schluessel-steckt-innen.webp",
+  "/photos/zylinder/zylinder-aufbau.webp",
+  "/photos/zylinder/profilzylinder.webp",
+  "/photos/zylinder/zylinderschloss-frontal.webp",
+];
+const cylinderPhotos = photoSrcs.map((src) => {
+  const p = credits.find((c) => c.src === src);
+  if (!p) throw new Error(`Missing photo credit for ${src}`);
+  return p;
+});
 
 const checklist = [
   {
@@ -76,10 +90,10 @@ export default function Page() {
           photo would imply stock or dealership, which docs/seo-workflow.md forbids. */}
       <section className="border-t border-line px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-heading-2 text-frost">So sieht das aus.</h2>
+          <h2 className="text-heading-2 text-frost">Schließzylinder im Überblick.</h2>
           <p className="text-body-small text-mist mt-2 max-w-2xl">
-            Vier Ansichten, die bei der Beschreibung am Telefon helfen: Bauform, Stulpschraube
-            und der Aufbau im Schnitt.
+            Diese Beispiele zeigen Bauform, Befestigung und Innenleben eines Schließzylinders. Sie
+            helfen dabei, die vorhandene Technik am Telefon zu beschreiben.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {cylinderPhotos.map((photo) => (
@@ -89,11 +103,19 @@ export default function Page() {
                   alt={photo.alt}
                   width={1400}
                   height={1000}
-                  sizes="(max-width: 640px) 100vw, 480px"
-                  className="aspect-[4/3] w-full object-cover"
+                  loading="lazy"
+                  className="aspect-[4/3] w-full bg-white object-contain p-4"
                 />
                 <figcaption className="p-4">
                   <p className="text-body-small text-frost">{photo.alt}</p>
+                  <a
+                    className="mt-2 inline-block text-body-small text-frost underline hover:text-signal-orange"
+                    href={photo.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Bild in voller Größe ansehen ↗
+                  </a>
                   <p className="text-mono text-faint mt-2">
                     Foto: {photo.author} ·{" "}
                     <a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">

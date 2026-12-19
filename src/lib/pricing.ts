@@ -8,8 +8,11 @@ export const pricing = {
   currencyCode: "EUR",
   symbol: "€",
 
-  /** Türöffnung einer zugefallenen Tür. CONFIRMED by owner 2026-11-01. */
-  entryFrom: 69 as number | null,
+  /**
+   * Türöffnung einer zugefallenen Tür. Owner confirmed 69 € on 2026-11-01; the live
+   * site (built 2026-12-16) shows 79 €, so 79 is the current figure. Re-confirm.
+   */
+  entryFrom: 79 as number | null,
 
   anfahrt: null as number | null,
   nightSurcharge: null as number | null,

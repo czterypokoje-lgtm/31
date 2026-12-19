@@ -1,4 +1,3 @@
-import { ContentSection } from "@/components/ContentSection";
 import { business } from "@/lib/business";
 
 export const metadata = {
@@ -9,7 +8,8 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <ContentSection title="Angaben zum Anbieter">
+    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div className="space-y-4 text-body text-mist">
       <h1 className="text-heading-3 text-frost">Impressum</h1>
 
       <h2 className="text-heading-4 text-frost mt-6">Anbieter</h2>
@@ -30,6 +30,8 @@ export default function Page() {
       <p>
         Telefon: {business.phone}
         <br />
+        Telefon: {business.phone2}
+        <br />
         E-Mail: {business.email}
       </p>
 
@@ -38,12 +40,7 @@ export default function Page() {
         {business.owner}, Anschrift wie oben.
       </p>
 
-      <p className="text-body-small text-mist mt-8">
-        Diese Anbieterangaben sind ein Entwurf. Die E-Mail-Adresse, die Umsatzsteuer-Identifikations­nummer
-        beziehungsweise Steuernummer, eine etwaige Registereintragung sowie Angaben zur zuständigen
-        Aufsichtsbehörde und zur Berufshaftpflichtversicherung müssen vor dem öffentlichen Start
-        durch den Betreiber ergänzt und rechtlich geprüft werden.
-      </p>
-    </ContentSection>
+      </div>
+    </section>
   );
 }

@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata = {
   title: "Kosten der Türöffnung",
   description:
-    "Was eine Türöffnung kostet, hängt von Türzustand, Anfahrt, Einsatzzeit und Material ab. Einstieg ab 69 €, alles Weitere wird vor dem Auftrag besprochen.",
+    `Türöffnung bei zugefallener Tür ab ${pricing.entryFrom} €, bei abgeschlossener Tür ab 129 €, Schlüssel nachmachen ab 10 €. Gesamtpreis vor dem Auftrag besprechen.`,
   alternates: { canonical: "/preise/" },
 };
 
@@ -21,11 +21,6 @@ const priceList = [
   ...services
     .filter((s) => s.slug !== "wohnungstuer-zugefallen")
     .map((s) => ({ name: s.name, included: s.whatWeDo[0], price: priceLabel(s.priceFrom) })),
-  {
-    name: "Zylindertausch",
-    included: "Material nach Länge, Bauform und Schließfunktion",
-    price: priceLabel(pricing.cylinderSwapFrom),
-  },
 ];
 
 const priceFactors = [
@@ -62,7 +57,7 @@ const pricingFaq = [
     a: "Häufig ist das nur die Anfahrt oder ein Grundbetrag, nicht der Gesamtpreis. Fragen Sie deshalb immer nach dem Gesamtpreis für Ihren Fall – einschließlich Anfahrt, Einsatzzeit und möglicher Zuschläge.",
   },
   {
-    q: "Ist der Einstiegspreis von 69 € ein Festpreis?",
+    q: `Ist der Einstiegspreis von ${pricing.entryFrom} ${pricing.symbol} ein Festpreis?`,
     a: "Nein. Er gilt als Ausgangspunkt für die Öffnung einer zugefallenen Tür. Was Ihr Einsatz insgesamt kostet, hängt von Türzustand, Anfahrt, Einsatzzeit und Material ab und wird vor dem Auftrag besprochen.",
   },
   {
@@ -122,7 +117,7 @@ export default function Page() {
           <div className="mt-8 border-t border-line">
             <div className="hidden gap-4 border-b border-line py-3 text-eyebrow text-mist sm:grid sm:grid-cols-[1fr_1fr_160px]">
               <span>Leistung</span>
-              <span>Was dazugehört</span>
+              <span>Hinweise zum Leistungsumfang</span>
               <span className="text-right">Preis</span>
             </div>
             {priceList.map((row) => (

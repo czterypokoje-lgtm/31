@@ -15,12 +15,18 @@ import { services } from "@/data/lockout";
 import { generalFaq } from "@/data/faq";
 import { priceLabel } from "@/lib/pricing";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  // absolute: the home page carries the brand once, without the template suffix.
+  title: { absolute: "Schlüsseldienst Sindelfingen – First Class Key" },
+  description:
+    "Schlüsseldienst in Sindelfingen: Türöffnung bei zugefallener oder abgeschlossener Tür. Familienbetrieb seit 15 Jahren, Kosten vorab geklärt.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
-      <Hero city="Sindelfingen" heroImage="/demir/tueroeffnung.jpg" />
+      <Hero city="Sindelfingen" heroImage="/demir/tueroeffnung" />
       <MarqueeBanner />
       <PhotoGrid />
 
@@ -33,7 +39,7 @@ export default function Home() {
         </p>
       </ContentSection>
 
-      <ContentSection eyebrow="Was wir tun" title="Türöffnung für Haus und Wohnung">
+      <ContentSection eyebrow="Was wir tun" title="Schlüssel, Zugang und Sicherheit">
         <div>
           {services.map((s, i) => (
             <ServiceRow

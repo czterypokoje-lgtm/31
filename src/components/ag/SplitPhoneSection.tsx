@@ -10,9 +10,11 @@ export default function SplitPhoneSection() {
     <section className={styles.section}>
       <div className={styles.imageCol}>
         <Image
-          src="/demir/werkstatt.jpg"
+          src="/demir/werkstatt.webp"
           alt="Werkstatt von First Class Key"
           fill
+          sizes="(max-width: 992px) 100vw, 50vw"
+          loading="lazy"
           className={styles.image}
         />
       </div>

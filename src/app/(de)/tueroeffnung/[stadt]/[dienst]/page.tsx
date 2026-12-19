@@ -7,7 +7,7 @@ import {
   cityServiceWhy,
 } from "@/data/locations";
 import { getEditorial } from "@/data/editorial";
-import { services, getService } from "@/data/lockout";
+import { services, getService, isDoorLockout, hasCityPages } from "@/data/lockout";
 import { cityServiceFaq } from "@/data/faq";
 import { cityPhotos } from "@/lib/photos";
 import { priceLabel } from "@/lib/pricing";
@@ -24,7 +24,7 @@ import { Faq } from "@/components/Faq";
  */
 export function generateStaticParams() {
   return indexedLocations.flatMap((l) =>
-    services.filter((s) => s.isCallout).map((s) => ({ stadt: l.slug, dienst: s.slug }))
+    services.filter(hasCityPages).map((s) => ({ stadt: l.slug, dienst: s.slug }))
   );
 }
 
@@ -38,8 +38,16 @@ export async function generateMetadata({
   const s = getService(dienst);
   if (!l || !s) return {};
   return {
-    title: `${s.name} in ${l.name}`,
-    description: `${s.name} in ${l.name} anfragen. Türzustand, Anfahrt ab Sindelfingen (ca. ${l.distanceKm} km) und Gesamtkosten vor dem Auftrag besprechen.`,
+    // Title budget is 42 chars before the " | First Class Key" suffix, so drop
+    // the "am Neckar" / "im Breisgau" qualifier there; the description keeps it.
+    title: `${s.name} in ${l.name.replace(/ (am|im) .+$/, "")}`,
+    description: !isDoorLockout(s)
+      ? l.distanceKm === 0
+        ? `${s.name} in ${l.name}: Wir sind vor Ort in Sindelfingen. Technik, Leistungsumfang und Gesamtkosten besprechen wir vor dem Auftrag.`
+        : `${s.name} in ${l.name}: Technik und Leistungsumfang, Anfahrt ab Sindelfingen und Gesamtkosten vor dem Auftrag besprechen.`
+      : l.distanceKm === 0
+        ? `${s.name} in ${l.name}: Wir sind vor Ort in Sindelfingen. Türzustand und Gesamtkosten besprechen wir vor dem Auftrag.`
+        : `${s.name} in ${l.name} anfragen. Türzustand, Anfahrt ab Sindelfingen (ca. ${l.distanceKm} km) und Gesamtkosten vor dem Auftrag besprechen.`,
     alternates: { canonical: `/tueroeffnung/${stadt}/${dienst}/` },
   };
 }
@@ -55,7 +63,10 @@ export default async function Page({
   const e = getEditorial(stadt);
   if (!l || !s || !e) notFound();
 
-  const photo = cityPhotos[l.slug];
+  // Door lockouts use the city photo and the rotating city templates in locations.ts.
+  // Other services (Autoöffnung) keep their own photo and copy, as on the live site.
+  const door = isDoorLockout(s);
+  const photo = door ? cityPhotos[l.slug] : { src: s.heroImage, alt: s.heroImageAlt };
   const items = [
     crumb("Start", "/"),
     crumb("Einsatzgebiete", "/einsatzgebiete/"),
@@ -67,7 +78,9 @@ export default async function Page({
   // so no two of these pages ship the same FAQ set.
   const faqItems = cityServiceFaq(l, s.slug, {
     q: `Was sollte ich bei einer Anfrage aus ${l.name} angeben?`,
-    a: `Nennen Sie die vollständige Adresse in ${l.name}, ob Haus- oder Wohnungstür betroffen ist und ob die Tür nur zugefallen oder zusätzlich abgeschlossen wurde. Die Geschäftsanschrift liegt ca. ${l.distanceKm} km entfernt in Sindelfingen; ob eine Anfahrt möglich ist, wird telefonisch geklärt.`,
+    a: door
+      ? `Nennen Sie die vollständige Adresse in ${l.name}, ob Haus- oder Wohnungstür betroffen ist und ob die Tür nur zugefallen oder zusätzlich abgeschlossen wurde. Die Geschäftsanschrift liegt in Sindelfingen; Termin und Anfahrt werden telefonisch abgestimmt.`
+      : `Nennen Sie die vollständige Adresse in ${l.name}, ${s.cityEnquiry}. Die Geschäftsanschrift liegt in Sindelfingen; Termin und Anfahrt werden telefonisch abgestimmt.`,
   });
 
   return (
@@ -85,7 +98,11 @@ export default async function Page({
 
       <ServiceHero
         headline={`${s.name} in ${l.name}`}
-        sub={cityServiceIntro(l, s.caseDat, s.caseAkk)}
+        sub={
+          door
+            ? cityServiceIntro(l, s.caseDat, s.caseAkk)
+            : `${s.heroSub} Für ${l.name} stimmen wir Termin und Anfahrt ${l.distanceKm === 0 ? "" : "ab Sindelfingen "}persönlich ab.`
+        }
         image={photo.src}
         imageAlt={photo.alt}
         stats={[
@@ -102,7 +119,7 @@ export default async function Page({
             <h2 className="text-heading-3 text-frost mb-4">
               {s.name} in {l.name}: worauf es ankommt
             </h2>
-            <p className="text-body text-mist">{cityServiceWhy(l, s.caseDat, s.caseAkk)}</p>
+            <p className="text-body text-mist">{door ? cityServiceWhy(l, s.caseDat, s.caseAkk) : s.detail}</p>
 
             <h3 className="text-heading-4 text-frost mt-10 mb-4">Was wir tun</h3>
             <ul className="space-y-3">
@@ -126,7 +143,7 @@ export default async function Page({
 
       <section className="border-t border-line bg-navy-surface px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-5xl">
-          <p className="text-eyebrow text-mist">{s.isCallout ? "Türzustand" : "Vor der Anfertigung"}</p>
+          <p className="text-eyebrow text-mist">{door ? "Türzustand" : "Vor dem Auftrag"}</p>
           <h2 className="text-heading-3 text-frost mt-2 mb-4">{s.conditionHeading}</h2>
           <p className="text-body text-mist max-w-3xl">{s.conditionNote}</p>
         </div>
@@ -139,7 +156,7 @@ export default async function Page({
           <h2 className="text-heading-3 text-frost mb-6">Weitere Hilfe in {l.name}</h2>
           <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
             {services
-              .filter((o) => o.slug !== s.slug && o.isCallout)
+              .filter((o) => o.slug !== s.slug && hasCityPages(o))
               .map((o) => (
                 <Link
                   key={o.slug}

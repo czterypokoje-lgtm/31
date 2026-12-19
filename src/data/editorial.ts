@@ -5,6 +5,8 @@ export type LocationEditorial = {
   title: string;
   /** Researched, intent-matched city headline. The city page renders this as its H1. */
   h1: string;
+  /** Visible hero subline. Kept separate from `description` (meta) so SEO copy can differ. */
+  heroSub: string;
   description: string;
   enquiryNote: string;
   sections: { heading: string; body: string }[];
@@ -20,6 +22,7 @@ export const locationEditorial: LocationEditorial[] = raw.locations.map((l) => (
   slug: l.slug,
   title: l.title,
   h1: l.h1,
+  heroSub: l.heroSub,
   description: l.description,
   enquiryNote: l.enquiryNote,
   sections: l.sections,
