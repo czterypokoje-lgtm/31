@@ -102,6 +102,12 @@ export default function Page() {
                 bei {pricing.entryFrom} {pricing.symbol}; was Ihr Einsatz insgesamt kostet, hängt
                 vom Türzustand ab und wird vor dem Auftrag besprochen.
               </p>
+              <p className="text-body text-mist mt-4">
+                Zweite Nummer:{" "}
+                <a href={business.phone2Href} className="text-frost !underline">
+                  {business.phone2Display}
+                </a>
+              </p>
               <a
                 href={whatsappHref()}
                 target="_blank"

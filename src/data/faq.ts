@@ -178,46 +178,6 @@ export const serviceFaq: Record<ServiceSlug, FaqItem[]> = {
       a: "In aller Regel ja. Ein Ersatzschlüssel bei Nachbarn oder Verwandten kostet einen Bruchteil dessen, was eine Türöffnung nach dem Aussperren verursacht.",
     },
   ],
-  autooeffnung: [
-    {
-      q: "Welche Angaben benötigen Sie zur Autoöffnung?",
-      a: "Nennen Sie Marke, Modell, Baujahr und den genauen Standort. Teilen Sie mit, wo der Schlüssel liegt und ob ein Defekt am Schloss bekannt ist.",
-    },
-    {
-      q: "Was kostet eine Autoöffnung?",
-      a: "Die Autoöffnung beginnt ab 159 €. Fahrzeug, Schließsystem, Zugangssituation, Anfahrt und Einsatzzeit bestimmen den Gesamtpreis, der vor dem Auftrag besprochen wird.",
-    },
-    {
-      q: "Welche Nachweise brauche ich?",
-      a: "Halten Sie einen Ausweis und einen Nachweis Ihrer Berechtigung am Fahrzeug bereit. Sind die Fahrzeugpapiere eingeschlossen, klären Sie das bereits am Telefon.",
-    },
-    {
-      q: "Bleibt das Fahrzeug unbeschädigt?",
-      a: "Ziel ist eine schonende Öffnung. Welche Methode möglich ist, hängt vom Fahrzeug und Schließsystem ab. Das Vorgehen wird vor Arbeitsbeginn besprochen.",
-    },
-    {
-      q: "Ist ein neuer Autoschlüssel enthalten?",
-      a: "Nein. Die Autoöffnung betrifft den Zugang zum Fahrzeug. Schlüsselanfertigung, Programmierung und Reparaturen sind separate Leistungen und nicht im Öffnungspreis enthalten.",
-    },
-  ],
-  autoschluessel: [
-    {
-      q: "Kann jeder Autoschlüssel nachgemacht werden?",
-      a: "Die Machbarkeit hängt von Marke, Modell, Baujahr und Schlüsselsystem ab. Wir prüfen, ob Rohling und Programmierung für Ihr Fahrzeug unterstützt werden, bevor Sie den Auftrag erteilen.",
-    },
-    {
-      q: "Muss das Fahrzeug zur Programmierung mitkommen?",
-      a: "Das hängt vom System ab. Nennen Sie Fahrzeugdaten und vorhandene Schlüssel bei der Terminvereinbarung; wir klären dann Fahrzeugstandort und benötigte Unterlagen.",
-    },
-    {
-      q: "Was gilt bei vollständigem Schlüsselverlust?",
-      a: "Ein vollständiger Verlust erfordert eine andere Vorbereitung als ein Zweitschlüssel. Die Berechtigung am Fahrzeug, das Schließsystem und mögliche Arbeitsschritte werden vorab geprüft.",
-    },
-    {
-      q: "Ist ein mechanischer Schlüssel schon ein vollständiger Ersatz?",
-      a: "Nicht immer. Bei Fahrzeugen mit Wegfahrsperre oder Funk können zusätzlich Codierung und Programmierung erforderlich sein. Der vereinbarte Umfang wird vor Beginn erklärt.",
-    },
-  ],
   schlosswechsel: [
     {
       q: "Was ist der Unterschied zwischen Schloss und Zylinder?",
@@ -328,13 +288,11 @@ export function cityServiceFaq(location: Location, slug: ServiceSlug, cityItem: 
 
 /** Order of the service blocks on /faq/, as on the live site. */
 const faqPageOrder: ServiceSlug[] = [
-  "autoschluessel",
   "schlosswechsel",
   "mehrfachverriegelung",
   "schliessanlagen",
   "einbruchschutz",
   "sicherheitstechnik",
-  "autooeffnung",
   "wohnungstuer-zugefallen",
   "tuer-abgeschlossen",
   "schluessel-steckt-innen",

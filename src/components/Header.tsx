@@ -7,7 +7,7 @@ import { CallButton } from "@/components/CallButton";
 
 const links = [
   { href: "/leistungen/", label: "Leistungen" },
-  { href: "/leistungen/autooeffnung/", label: "Autoöffnung" },
+  { href: business.carSite, label: "Autoschlüssel" },
   { href: "/preise/", label: "Preise" },
   { href: "/einsatzgebiete/", label: "Einsatzgebiete" },
   { href: "/schliesszylinder/", label: "Schließzylinder" },

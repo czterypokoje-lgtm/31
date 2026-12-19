@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata = {
   title: "Kosten der Türöffnung",
   description:
-    `Türöffnung bei zugefallener Tür ab ${pricing.entryFrom} €, bei abgeschlossener Tür ab 129 €, Autoöffnung ab 159 €. Gesamtpreis vor dem Auftrag besprechen.`,
+    `Türöffnung bei zugefallener Tür ab ${pricing.entryFrom} €, bei abgeschlossener Tür ab 129 €, Schlüssel nachmachen ab 10 €. Gesamtpreis vor dem Auftrag besprechen.`,
   alternates: { canonical: "/preise/" },
 };
 

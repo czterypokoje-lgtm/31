@@ -10,7 +10,7 @@ const PHOTOS = [
   {
     image: '/demir/schlossarbeit.webp',
     caption: 'Arbeit an der Elektronik eines Fahrzeugschlüssels',
-    href: '/leistungen/autoschluessel/',
+    href: 'https://fc-key.de/leistungen/autoschluessel-nachmachen',
   },
   {
     image: '/demir/schluessel-vermessen.webp',

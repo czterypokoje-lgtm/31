@@ -8,8 +8,6 @@ export type ServiceSlug =
   | "schluessel-verloren"
   | "schluessel-abgebrochen"
   | "schluessel-nachmachen"
-  | "autooeffnung"
-  | "autoschluessel"
   | "schlosswechsel"
   | "mehrfachverriegelung"
   | "schliessanlagen"
@@ -65,38 +63,6 @@ export const isDoorLockout = (s: Service) => s.doorLockout ?? s.isCallout;
 export const hasCityPages = (s: Service) => s.cityPages ?? s.isCallout;
 
 export const services: Service[] = [
-  {
-    slug: "autooeffnung",
-    title: "Autoöffnung: Auto öffnen lassen",
-    metaDescription:
-      "Schlüssel im Auto eingeschlossen? Nennen Sie Marke, Modell, Baujahr und Standort, damit wir Vorgehen, Verfügbarkeit und Kosten vor dem Auftrag klären.",
-    name: "Autoöffnung",
-    shortName: "Autoöffnung",
-    caseAkk: "eine Autoöffnung",
-    caseDat: "einer Autoöffnung",
-    heroHeadline: "Schlüssel im Auto?",
-    heroSub:
-      "Das Fahrzeug ist verschlossen und der Schlüssel liegt darin. Nennen Sie Marke, Modell, Baujahr und Standort, damit wir Vorgehen, Verfügbarkeit und Kosten vor dem Auftrag klären können.",
-    detail:
-      "Eine Autoöffnung bieten wir ab 159 € an. Fahrzeugmodell, Schließsystem, Zugangssituation, Anfahrt und Einsatzzeit bestimmen den Gesamtpreis. Wir besprechen den Aufwand vor Arbeitsbeginn. Eine Schlüsselanfertigung, Programmierung oder Reparatur ist darin nicht enthalten.",
-    conditionNote:
-      "Halten Sie einen Ausweis und einen Nachweis Ihrer Berechtigung am Fahrzeug bereit. Liegen die Fahrzeugpapiere im verschlossenen Auto, teilen Sie das bereits am Telefon mit. Die Legitimation wird vor der Öffnung geklärt.",
-    conditionHeading: "Fahrzeug und Berechtigung klären",
-    isCallout: true,
-    doorLockout: false,
-    cityPages: true,
-    cityEnquiry: "Marke, Modell und Baujahr des Fahrzeugs sowie vorhandene Schlüssel",
-    priceFrom: 159,
-    whatWeDo: [
-      "Marke, Modell, Baujahr und genauen Fahrzeugstandort aufnehmen",
-      "Schließsystem und Zugangssituation prüfen und das Vorgehen abstimmen",
-      "Anfahrt und Gesamtpreis vor dem Auftrag besprechen",
-      "Berechtigung prüfen und die Fahrzeugtür mit dem Ziel einer schonenden Öffnung öffnen",
-    ],
-    includesCylinderSection: false,
-    heroImage: "/demir/auto-tueroeffnung.webp",
-    heroImageAlt: "Arbeit an einer Fahrzeugtür bei einer Autoöffnung",
-  },
   {
     slug: "wohnungstuer-zugefallen",
     metaDescription:
@@ -293,38 +259,6 @@ export const services: Service[] = [
     includesCylinderSection: false,
     heroImage: "/demir/schluessel-fraesen-detail.webp",
     heroImageAlt: "Schlüssel wird auf der Fräsmaschine angefertigt",
-  },
-  {
-    slug: "autoschluessel",
-    title: "Autoschlüssel nachmachen in Sindelfingen",
-    metaDescription:
-      "Autoschlüssel nachmachen: Ersatzschlüssel, Funkschlüssel oder Transponder. Wir prüfen Nachfertigung und Programmierung für Ihr Fahrzeug.",
-    name: "Autoschlüssel nachmachen",
-    shortName: "Autoschlüssel",
-    caseAkk: "einen Autoschlüssel",
-    caseDat: "einem Autoschlüssel",
-    heroHeadline: "Autoschlüssel nachmachen und programmieren.",
-    heroSub:
-      "Ersatzschlüssel, Funkschlüssel oder Transponder: Wir prüfen Nachfertigung und Programmierung für Ihr Fahrzeug. Marke, Modell, Baujahr und vorhandene Schlüssel helfen bei der Vorbereitung.",
-    detail:
-      "Mechanische Autoschlüssel ab 89 €, Funk- und Transponderschlüssel ab 149 €. Fahrzeug und System bestimmen den vereinbarten Umfang. Mechanischer Schlüsselbart, Funkfernbedienung und Wegfahrsperre erfüllen unterschiedliche Aufgaben. Wir prüfen das Fahrzeug und den Schlüsseltyp, bevor Rohling, Fräsung und erforderliche Codierung abgestimmt werden. Bei vollständigem Schlüsselverlust gelten andere Voraussetzungen als bei einem Zweitschlüssel. Nicht jedes System oder fremd beschaffte Schlüsselteil ist kompatibel; Umfang und Gesamtpreis werden vor Beginn vereinbart.",
-    conditionNote:
-      "Bringen Sie vorhandene Schlüssel, Ihren Ausweis und einen Nachweis Ihrer Berechtigung am Fahrzeug mit. Ob das Fahrzeug für die Programmierung vor Ort sein muss und welche Unterlagen benötigt werden, klären wir vor dem Termin.",
-    conditionHeading: "Fahrzeug, Schlüsseltyp und Berechtigung",
-    isCallout: true,
-    doorLockout: false,
-    cityPages: false,
-    priceFrom: 89,
-    whatWeDo: [
-      "Mechanischer Fahrzeugschlüssel inklusive Rohling und Fräsen; Funk und Transponder ab 149 €, Keyless nach Angebot",
-      "Mechanischen Schlüssel, Funk und Transponder getrennt beurteilen",
-      "Passenden Rohling und erforderliche Programmierung abstimmen",
-      "Funktion am Fahrzeug prüfen und Kosten vor Beginn bestätigen",
-    ],
-    includesCylinderSection: false,
-    // Same photo the live site serves as /demir/schlossarbeit.jpg (identical bytes before the WebP conversion).
-    heroImage: "/demir/schlossarbeit.webp",
-    heroImageAlt: "Arbeit an der Elektronik eines Fahrzeugschlüssels",
   },
   {
     slug: "schlosswechsel",

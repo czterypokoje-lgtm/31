@@ -16,6 +16,7 @@ export function localBusinessSchema() {
     "@type": "Locksmith",
     "@id": `${url}/#business`,
     name: business.name,
+    alternateName: business.alternateNames,
     legalName: business.legalName,
     founder: { "@type": "Person", name: business.owner },
     // Owner-confirmed 2026-11-01 — the one date claim the site is allowed to make.

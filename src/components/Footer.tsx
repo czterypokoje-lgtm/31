@@ -19,8 +19,17 @@ export function Footer() {
 
         <div className="grid grid-cols-2 gap-8 text-body-small md:grid-cols-4">
           <div>
-            <p className="mb-2 font-semibold text-signal-orange">Direkte Nummer</p>
-            <p className="text-frost">{business.phone}</p>
+            <p className="mb-2 font-semibold text-signal-orange">Direkte Nummern</p>
+            <p className="text-frost">
+              <a href={business.phoneHref} className="hover:text-signal-orange">
+                {business.phone}
+              </a>
+            </p>
+            <p className="text-frost">
+              <a href={business.phone2Href} className="hover:text-signal-orange">
+                {business.phone2}
+              </a>
+            </p>
             <p className="text-mist">{business.email}</p>
           </div>
           <div>

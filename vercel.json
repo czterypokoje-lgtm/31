@@ -33,12 +33,12 @@
     },
     {
       "source": "/autooeffnung.html",
-      "destination": "https://firstclasskey24.de/leistungen/autooeffnung/",
+      "destination": "https://fc-key.de/leistungen/auto-ohne-schluessel-oeffnen",
       "statusCode": 301
     },
     {
       "source": "/autoschluesseldienste.html",
-      "destination": "https://firstclasskey24.de/leistungen/autoschluessel/",
+      "destination": "https://fc-key.de/leistungen/auto-schluesseldienst",
       "statusCode": 301
     },
     {
@@ -82,7 +82,32 @@
       "statusCode": 301
     },
     {
-      "source": "/tueroeffnung/:stadt(mannheim|karlsruhe|freiburg-im-breisgau|heidelberg|heilbronn|ulm|pforzheim|reutlingen)/:dienst(autooeffnung|autoschluessel|einbruchschutz|mehrfachverriegelung|schliessanlagen|schloss-defekt|schlosswechsel|schluessel-abgebrochen|schluessel-nachmachen|schluessel-steckt-innen|schluessel-verloren|sicherheitstechnik|tuer-abgeschlossen|wohnungstuer-zugefallen)/",
+      "source": "/leistungen/autooeffnung/",
+      "destination": "https://fc-key.de/leistungen/auto-ohne-schluessel-oeffnen",
+      "statusCode": 301
+    },
+    {
+      "source": "/leistungen/autoschluessel/",
+      "destination": "https://fc-key.de/leistungen/autoschluessel-nachmachen",
+      "statusCode": 301
+    },
+    {
+      "source": "/tueroeffnung/esslingen-am-neckar/autooeffnung/",
+      "destination": "https://fc-key.de/standorte/esslingen",
+      "statusCode": 301
+    },
+    {
+      "source": "/tueroeffnung/freiburg-im-breisgau/autooeffnung/",
+      "destination": "https://fc-key.de/standorte/freiburg",
+      "statusCode": 301
+    },
+    {
+      "source": "/tueroeffnung/:stadt(stuttgart|sindelfingen|boeblingen|ludwigsburg|leonberg|fellbach|waiblingen|filderstadt|ditzingen|mannheim|karlsruhe|heidelberg|heilbronn|ulm|pforzheim|reutlingen)/autooeffnung/",
+      "destination": "https://fc-key.de/standorte/:stadt",
+      "statusCode": 301
+    },
+    {
+      "source": "/tueroeffnung/:stadt(mannheim|karlsruhe|freiburg-im-breisgau|heidelberg|heilbronn|ulm|pforzheim|reutlingen)/:dienst(einbruchschutz|mehrfachverriegelung|schliessanlagen|schloss-defekt|schlosswechsel|schluessel-abgebrochen|schluessel-nachmachen|schluessel-steckt-innen|schluessel-verloren|sicherheitstechnik|tuer-abgeschlossen|wohnungstuer-zugefallen)/",
       "destination": "https://firstclasskey24.de/leistungen/:dienst/",
       "statusCode": 301
     },

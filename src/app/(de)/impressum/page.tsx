@@ -30,6 +30,8 @@ export default function Page() {
       <p>
         Telefon: {business.phone}
         <br />
+        Telefon: {business.phone2}
+        <br />
         E-Mail: {business.email}
       </p>
 
