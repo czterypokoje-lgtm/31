@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/lockout";
@@ -8,7 +9,7 @@ export const metadata = {
   title: "Leistungen: Türöffnung und Schlüsseldienst",
   description:
     "Türöffnung, Schlüssel nachmachen, Schloss defekt: alle Leistungen von First Class Key in Sindelfingen im Überblick, Kosten vor dem Auftrag geklärt.",
-  alternates: { canonical: "/leistungen/" },
+  ...canonical("/leistungen/"),
 };
 
 export default function Page() {

@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Image from "next/image";
 import Link from "next/link";
 import { business } from "@/lib/business";
@@ -11,7 +12,7 @@ export const metadata = {
   title: "Kontakt und Anfahrt",
   description:
     "First Class Key in Sindelfingen kontaktieren: Telefon, WhatsApp-Anfrage, Geschäftsanschrift Mercedesstraße 12 und was Sie beim Anruf bereithalten sollten.",
-  alternates: { canonical: "/kontakt/" },
+  ...canonical("/kontakt/"),
 };
 
 const sayThis = [
@@ -20,7 +21,6 @@ const sayThis = [
   "Ob die Tür nur zugefallen oder zusätzlich abgeschlossen wurde",
   "Ob ein Schlüssel von innen im Schloss steckt",
   "Ob das Schloss hakt, blockiert oder ein Schlüssel abgebrochen ist",
-  "Bei Fahrzeugen: Marke, Modell, Baujahr und vorhandene Schlüssel",
   "Bei Sicherheitstechnik: Hersteller, Modell und das konkrete Anliegen",
 ];
 
@@ -58,8 +58,16 @@ export default function Page() {
             vorbei&shy;kommen.
           </h1>
           <p className="text-lead text-mist mt-6 max-w-xl md:ml-auto md:text-right">
-            Beschreiben Sie Ihr Anliegen am Telefon: Türöffnung, Schlüsselservice, Fahrzeug oder
+            Beschreiben Sie Ihr Anliegen am Telefon: Türöffnung, Schlüsselservice oder
             Sicherheitstechnik. So lassen sich Termin, Anfahrt und Gesamtpreis besprechen.
+          </p>
+          {/* Car work moved to the sister site; one pointer instead of car copy here. */}
+          <p className="text-body text-mist mt-3 max-w-xl md:ml-auto md:text-right">
+            Auto öffnen oder Autoschlüssel nachmachen?{" "}
+            <a className="text-frost underline whitespace-nowrap" href={business.carSite}>
+              Dafür ist fc-key.de da
+            </a>
+            .
           </p>
 
           <div className="mt-10 grid gap-6 border-t border-frost/15 pt-6 sm:grid-cols-2">
@@ -151,8 +159,10 @@ export default function Page() {
                 Deutschland
               </address>
               <p className="text-body-small text-mist mt-4">
-                Besuche an der Geschäftsanschrift nach Vereinbarung. Für eine Türöffnung rufen Sie
-                bitte zuerst an.
+                {/* The shop is real (über uns, Schlüssel nachmachen); no opening hours
+                    are confirmed yet, so none are stated. */}
+                Schlüssel nachmachen lassen Sie direkt in unserem Ladengeschäft. Für eine
+                Türöffnung rufen Sie bitte zuerst an.
               </p>
               <p className="text-mono text-faint mt-4">
                 <Link href="/einsatzgebiete/" className="underline hover:text-mist">

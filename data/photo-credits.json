@@ -78,16 +78,17 @@
     "id": "sindelfingen",
     "kind": "city",
     "label": "Sindelfingen",
-    "src": "/photos/cities/sindelfingen.webp",
-    "alt": "Stadtansicht von Sindelfingen",
-    "title": "Sindelfingen martinskirche.jpg",
-    "author": "JuergenG",
-    "source": "https://commons.wikimedia.org/wiki/File:Sindelfingen_martinskirche.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Sindelfingen_martinskirche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "modifications": "Verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
-    "verifiedOn": "2026-11-01"
+    "own": true,
+    "src": "/demir/werkstatt.webp",
+    "alt": "Güngör Demir am Schlüsselfräsautomaten in der Werkstatt in Sindelfingen",
+    "title": "Werkstatt First Class Key, Sindelfingen",
+    "author": "First Class Key",
+    "source": "https://firstclasskey24.de/ueber-uns/",
+    "original": "own:/demir/werkstatt.webp",
+    "license": "Eigenes Foto",
+    "licenseUrl": "https://firstclasskey24.de/impressum/",
+    "modifications": "Eigenes Foto des Betriebs; ersetzt die Stadtansicht mit 480 px Breite, die im Seitenkopf unscharf war.",
+    "verifiedOn": "2026-12-21"
   },
   {
     "id": "boeblingen",
@@ -116,8 +117,8 @@
     "original": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Ludwigsburg_Palace_December_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "modifications": "Verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
-    "verifiedOn": "2026-11-01"
+    "modifications": "Auf 2400 px Breite verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
+    "verifiedOn": "2026-12-21"
   },
   {
     "id": "esslingen-am-neckar",
@@ -131,8 +132,8 @@
     "original": "https://upload.wikimedia.org/wikipedia/commons/2/24/Esslingen_a.N._Fall_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "modifications": "Verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
-    "verifiedOn": "2026-11-01"
+    "modifications": "Auf 2400 px Breite verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
+    "verifiedOn": "2026-12-21"
   },
   {
     "id": "leonberg",
@@ -375,21 +376,6 @@
     "verifiedOn": "2026-12-18"
   },
   {
-    "id": "sicherheitstechnik",
-    "kind": "service",
-    "label": "sicherheitstechnik",
-    "src": "/photos/services/sicherheitstechnik.webp",
-    "alt": "Zutrittsleser mit Zahlentastatur als Beispiel für elektronische Zutrittskontrolle",
-    "title": "KeyPadReader.jpg",
-    "author": "Andriusval",
-    "source": "https://commons.wikimedia.org/wiki/File:KeyPadReader.jpg",
-    "original": "https://firstclassschluesseldienst.de/photos/services/sicherheitstechnik.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:KeyPadReader.jpg",
-    "modifications": "Originaldatei; im Seitenkopf durch CSS zugeschnitten und abgedunkelt. Symbolfoto, keine eigene Arbeitsaufnahme.",
-    "verifiedOn": "2026-12-18"
-  },
-  {
     "id": "schluessel-abgebrochen",
     "kind": "service",
     "label": "schluessel-abgebrochen",
@@ -401,8 +387,8 @@
     "original": "https://firstclassschluesseldienst.de/photos/services/schluessel-abgebrochen.jpg",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "modifications": "Wikimedia-Vorschaudatei (1280 px); im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
-    "verifiedOn": "2026-12-18"
+    "modifications": "Auf 2400 px Breite verkleinert und als WebP gespeichert; im Seitenkopf durch CSS zugeschnitten und abgedunkelt.",
+    "verifiedOn": "2026-12-21"
   },
   {
     "id": "mehrfachverriegelung",

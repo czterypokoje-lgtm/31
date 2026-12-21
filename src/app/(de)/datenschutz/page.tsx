@@ -1,10 +1,11 @@
+import { canonical } from "@/lib/canonical";
 import { business } from "@/lib/business";
 
 export const metadata = {
   title: "Datenschutz",
   description:
     "Datenschutzerklärung von First Class Key in Sindelfingen: welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden.",
-  alternates: { canonical: "/datenschutz/" },
+  ...canonical("/datenschutz/"),
 };
 
 const sections: [string, string][] = [
@@ -18,8 +19,18 @@ const sections: [string, string][] = [
   ],
   [
     "Anrufe und Anfragen",
-    "Wenn Sie anrufen oder schreiben, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Das Anfrageformular überträgt nichts an unseren Server: Ihr Browser stellt die Nachricht zusammen und übergibt sie an WhatsApp oder Ihre SMS-App. Wir erhalten sie erst, wenn Sie sie dort absenden.",
+    business.web3formsKey
+      ? "Wenn Sie anrufen oder schreiben, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Das Anfrageformular bietet zwei Wege: Mit „Anfrage senden“ werden Ihre Angaben per E-Mail an uns übermittelt (siehe „Kontaktformular per E-Mail“). Mit „Per WhatsApp anfragen“ stellt Ihr Browser die Nachricht zusammen und übergibt sie an WhatsApp oder Ihre SMS-App; wir erhalten sie erst, wenn Sie sie dort absenden."
+      : "Wenn Sie anrufen oder schreiben, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Das Anfrageformular überträgt nichts an unseren Server: Ihr Browser stellt die Nachricht zusammen und übergibt sie an WhatsApp oder Ihre SMS-App. Wir erhalten sie erst, wenn Sie sie dort absenden.",
   ],
+  ...(business.web3formsKey
+    ? ([
+        [
+          "Kontaktformular per E-Mail",
+          `Wählen Sie „Anfrage senden“, übermittelt Ihr Browser die Formularangaben (Anliegen, Einsatzort, Name, Telefon, optional E-Mail und Nachricht) an den Formulardienst Web3Forms (web3forms.com). Der Dienst leitet sie als E-Mail an ${business.email} weiter. Dabei werden auch Verbindungsdaten wie Ihre IP-Adresse verarbeitet; eine Übermittlung in Länder außerhalb der EU ist möglich. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Nutzung ist freiwillig, Sie erreichen uns auch per Telefon oder WhatsApp.`,
+        ],
+      ] as [string, string][])
+    : []),
   [
     "WhatsApp",
     "Bei Kontakt über WhatsApp verarbeitet die WhatsApp Ireland Ltd. Ihre Telefonnummer und Kommunikationsdaten; eine Übermittlung in die USA ist möglich. Die Nutzung ist freiwillig, Sie erreichen uns auch per Telefon.",

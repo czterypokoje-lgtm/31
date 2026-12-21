@@ -1,9 +1,10 @@
+import { canonical } from "@/lib/canonical";
 import { business } from "@/lib/business";
 
 export const metadata = {
   title: "Impressum",
   description: "Anbieterangaben nach § 5 DDG für First Class Key, Inhaber Güngör Demir, Sindelfingen.",
-  alternates: { canonical: "/impressum/" },
+  ...canonical("/impressum/"),
 };
 
 export default function Page() {

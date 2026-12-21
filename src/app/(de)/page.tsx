@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Link from "next/link";
 import Hero from "@/components/ag/Hero";
 import MarqueeBanner from "@/components/ag/MarqueeBanner";
@@ -20,7 +21,7 @@ export const metadata = {
   title: { absolute: "Schlüsseldienst Sindelfingen – First Class Key" },
   description:
     "Schlüsseldienst in Sindelfingen: Türöffnung bei zugefallener oder abgeschlossener Tür. Familienbetrieb seit 15 Jahren, Kosten vorab geklärt.",
-  alternates: { canonical: "/" },
+  ...canonical("/"),
 };
 
 export default function Home() {

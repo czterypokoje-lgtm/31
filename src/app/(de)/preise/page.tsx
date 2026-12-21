@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import { services } from "@/data/lockout";
 import { pricing, priceLabel } from "@/lib/pricing";
 import { Faq } from "@/components/Faq";
@@ -7,7 +8,7 @@ export const metadata = {
   title: "Kosten der Türöffnung",
   description:
     `Türöffnung bei zugefallener Tür ab ${pricing.entryFrom} €, bei abgeschlossener Tür ab 129 €, Schlüssel nachmachen ab 10 €. Gesamtpreis vor dem Auftrag besprechen.`,
-  alternates: { canonical: "/preise/" },
+  ...canonical("/preise/"),
 };
 
 const stand = new Date().toLocaleDateString("de-DE", { month: "long", year: "numeric" });
@@ -115,7 +116,7 @@ export default function Page() {
           </p>
 
           <div className="mt-8 border-t border-line">
-            <div className="hidden gap-4 border-b border-line py-3 text-eyebrow text-mist sm:grid sm:grid-cols-[1fr_1fr_160px]">
+            <div className="hidden gap-4 border-b border-line py-3 text-eyebrow text-mist sm:grid sm:grid-cols-[1fr_1fr_200px]">
               <span>Leistung</span>
               <span>Hinweise zum Leistungsumfang</span>
               <span className="text-right">Preis</span>
@@ -123,7 +124,7 @@ export default function Page() {
             {priceList.map((row) => (
               <div
                 key={row.name}
-                className="grid gap-2 border-b border-line py-5 sm:grid-cols-[1fr_1fr_160px] sm:gap-4"
+                className="grid gap-2 border-b border-line py-5 sm:grid-cols-[1fr_1fr_200px] sm:gap-4"
               >
                 <p className="text-heading-4 text-frost">{row.name}</p>
                 <p className="text-body-small text-mist">{row.included}</p>

@@ -408,8 +408,10 @@ export const services: Service[] = [
       "Installation, Funktionsprüfung und Einweisung vereinbaren",
     ],
     includesCylinderSection: false,
-    heroImage: "/photos/services/sicherheitstechnik.webp",
-    heroImageAlt: "Zutrittsleser mit Zahlentastatur als Beispiel für elektronische Zutrittskontrolle",
+    // Own work photo (1600 px). The former Commons keypad photo was only 370 px
+    // wide and looked blurred when stretched across the full-width hero.
+    heroImage: "/demir/gallery-mechanism.webp",
+    heroImageAlt: "Arbeit an einer Elektronikplatine in der Werkstatt",
   },
 ];
 

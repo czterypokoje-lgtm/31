@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { locations, getLocation, neighbouring } from "@/data/locations";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ stadt: st
         ? e?.title.replace(" | First Class Key", "")
         : e?.title.replace(/^Türöffnung (.+?)( am Neckar| im Breisgau)? anfragen \| First Class Key$/, "Schlüsseldienst $1 – Türöffnung"),
     description: e?.description,
-    alternates: { canonical: `/tueroeffnung/${stadt}/` },
+    ...canonical(`/tueroeffnung/${stadt}/`),
     robots: { index: !(e?.noindex ?? true), follow: true },
   };
 }
@@ -86,17 +87,23 @@ export default async function Page({ params }: { params: Promise<{ stadt: string
         ]}
       />
 
-      <p className="mx-auto max-w-5xl px-4 py-3 text-mono text-faint sm:px-6">
-        Foto: {photo.author} ·{" "}
-        <a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">
-          Quelle
-        </a>{" "}
-        ·{" "}
-        <a className="underline" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">
-          {photo.license}
-        </a>{" "}
-        · Zuschnitt / Abdunklung
-      </p>
+      {photo.own ? (
+        <p className="mx-auto max-w-5xl px-4 py-3 text-mono text-faint sm:px-6">
+          Foto: {photo.author} · eigenes Foto
+        </p>
+      ) : (
+        <p className="mx-auto max-w-5xl px-4 py-3 text-mono text-faint sm:px-6">
+          Foto: {photo.author} ·{" "}
+          <a className="underline" href={photo.source} target="_blank" rel="noopener noreferrer">
+            Quelle
+          </a>{" "}
+          ·{" "}
+          <a className="underline" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">
+            {photo.license}
+          </a>{" "}
+          · Zuschnitt / Abdunklung
+        </p>
+      )}
 
       <ContentSection eyebrow={l.group} title={`Ihre Anfrage in ${l.name}`}>
         <p>{e.enquiryNote}</p>

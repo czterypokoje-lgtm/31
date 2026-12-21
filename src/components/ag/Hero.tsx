@@ -21,7 +21,10 @@ export default function Hero({ city, heroImage }: HeroProps) {
           <img
             src={`${heroImage}-1800.webp`}
             srcSet={`${heroImage}-828.webp 828w, ${heroImage}-1800.webp 1800w`}
-            sizes="100vw"
+            // object-cover in a 100svh box: on screens narrower than the photo's
+            // 3:2 ratio the photo is scaled to the height, so it needs 150vh of
+            // width, not 100vw. "100vw" made phones pick the blurry 828 file.
+            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             alt="Türöffnung an einer Wohnungstür durch First Class Key"
             fetchPriority="high"
             className={`${styles.bgImage} h-full w-full object-cover`}
@@ -50,7 +53,7 @@ export default function Hero({ city, heroImage }: HeroProps) {
           <div className={styles.descWrapper}>
             <div className={styles.descInner}>
               <p className={styles.desc}>
-                {`Ihr Schlüsseldienst in ${displayCity}: Türöffnung, Autoöffnung, Schlüsselservice und Sicherheitstechnik. Verfügbarkeit, Anfahrt und Gesamtpreis besprechen wir vor dem Auftrag.`}
+                {`Ihr Schlüsseldienst in ${displayCity}: Türöffnung, Schlüsselservice und Sicherheitstechnik. Verfügbarkeit, Anfahrt und Gesamtpreis besprechen wir vor dem Auftrag.`}
               </p>
               <Link href="/kontakt" className={styles.ctaLink}>
                 Türöffnung anfragen

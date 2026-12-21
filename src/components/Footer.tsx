@@ -34,7 +34,7 @@ export function Footer() {
           </div>
           <div>
             <p className="mb-2 font-semibold text-signal-orange">Leistungen</p>
-            <ul className="space-y-1">
+            <ul className="space-y-1 hyphens-auto wrap-break-word">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/leistungen/${s.slug}/`} className="text-mist hover:text-frost">
@@ -46,14 +46,17 @@ export function Footer() {
           </div>
           <div>
             <p className="mb-2 font-semibold text-signal-orange">Einsatzgebiete</p>
-            <ul className="space-y-1">
+            <ul className="space-y-1 hyphens-auto wrap-break-word">
               <li>
                 <Link href="/einsatzgebiete/" className="text-frost font-semibold hover:text-signal-orange">
                   Alle Gebiete
                 </Link>
               </li>
+              {/* Every indexed city, nearest first. The far noindex drafts stay off
+                  the sitewide footer; /einsatzgebiete/ still links them. */}
               {locations
-                .filter((l) => l.pilot)
+                .filter((l) => l.indexed)
+                .sort((a, b) => a.distanceKm - b.distanceKm)
                 .map((l) => (
                   <li key={l.slug}>
                     <Link href={`/tueroeffnung/${l.slug}/`} className="text-mist hover:text-frost">
@@ -65,7 +68,7 @@ export function Footer() {
           </div>
           <div>
             <p className="mb-2 font-semibold text-signal-orange">Unternehmen</p>
-            <ul className="space-y-1">
+            <ul className="space-y-1 hyphens-auto wrap-break-word">
               <li>
                 <Link href="/preise/" className="text-mist hover:text-frost">
                   Preise
@@ -115,7 +118,7 @@ export function Footer() {
 
       <p
         style={{ fontFamily: "var(--font-big-shoulders)" }}
-        className="select-none overflow-hidden whitespace-nowrap px-4 pb-4 font-black uppercase leading-[0.8] text-signal-orange text-[16vw] sm:px-6"
+        className="select-none overflow-hidden whitespace-nowrap px-4 pb-4 font-black uppercase leading-[0.8] text-signal-orange text-[13.5vw] sm:px-6"
         aria-hidden
       >
         {business.name}

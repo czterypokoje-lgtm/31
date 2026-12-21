@@ -45,6 +45,13 @@ export const business = {
   whatsapp: "491721416144",
   // The address the live site uses (fc-key.de has working MX records).
   email: "info@fc-key.de",
+  /**
+   * Web3Forms access key for the contact form's e-mail option. Mail goes to the
+   * address the key was created with (should be info@fc-key.de). The key is
+   * public by design: it can only send to that address. Empty = e-mail option
+   * hidden, the form stays WhatsApp/SMS only.
+   */
+  web3formsKey: "",
   address: {
     street: "Mercedesstraße 12",
     postalCode: "71063",

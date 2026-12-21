@@ -14,13 +14,13 @@ export function AlsoUsefulCrossSell({ excludeSlug }: { excludeSlug: ServiceSlug 
             <li key={s.slug}>
               <Link
                 href={`/leistungen/${s.slug}/`}
-                className="flex items-center justify-between py-4 hover:bg-navy-surface transition-colors"
+                className="flex flex-col gap-2 py-4 hover:bg-navy-surface transition-colors sm:flex-row sm:items-center sm:justify-between"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-heading-4 text-frost">{s.name}</p>
                   <p className="text-body-small text-mist">{s.heroSub}</p>
                 </div>
-                <p className="text-price text-signal-orange whitespace-nowrap ml-4">
+                <p className="text-price text-signal-orange sm:ml-4 sm:whitespace-nowrap">
                   {priceLabel(s.priceFrom)}
                 </p>
               </Link>

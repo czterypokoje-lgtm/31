@@ -39,7 +39,15 @@ export const baseMetadata: Metadata = {
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${fontVariables} h-full`}>
+    // Five template CSS modules (ServiceRow, SplitPhoneSection, TimeLine,
+    // TrustSection, MarqueeBanner) use var(--font-display), which no stylesheet
+    // defines, so their titles fell back to the body font. Defined here, not in
+    // tokens.css, because the CSS files are locked to the original design.
+    <html
+      lang="de"
+      className={`${fontVariables} h-full`}
+      style={{ "--font-display": "var(--font-big-shoulders), sans-serif" } as React.CSSProperties}
+    >
       <body className="min-h-full flex flex-col pb-16 sm:pb-0">
         {/* Consent Mode v2 defaults must exist before GTM can ever load. */}
         <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />

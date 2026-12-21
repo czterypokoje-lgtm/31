@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { SITE_CONFIG } from './agConfig';
 import FadeIn from './FadeIn';
 import styles from './SplitPhoneSection.module.css';
+import { fitFontSize } from "@/lib/fitText";
 
 export default function SplitPhoneSection() {
   const phoneFormattedLines = SITE_CONFIG.phoneDisplay.split(' ');
@@ -19,9 +20,11 @@ export default function SplitPhoneSection() {
         />
       </div>
       <div className={styles.textCol}>
-        <div className={styles.textInner}>
+        <div className={styles.textInner} style={{ containerType: "inline-size" }}>
           <FadeIn>
-            <h2 className={styles.title}>IMMER NOCH AUSGESPERRT?</h2>
+            <h2 className={styles.title} style={{ fontSize: fitFontSize("IMMER NOCH AUSGESPERRT?", "clamp(3rem, 6vw, 4.5rem)") }}>
+              IMMER NOCH AUSGESPERRT?
+            </h2>
 
             {/*
               The module's clamp(6rem, 15vw, 12rem) floor was sized for the Dutch

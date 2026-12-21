@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Image from "next/image";
 import { business } from "@/lib/business";
 import { services } from "@/data/lockout";
@@ -9,7 +10,7 @@ export const metadata = {
   title: "Über uns – Familienbetrieb Sindelfingen",
   description:
     "First Class Key ist ein Familienbetrieb aus Sindelfingen – seit 15 Jahren. Inhaber Güngör Demir öffnet Haus- und Wohnungstüren in der Region Stuttgart.",
-  alternates: { canonical: "/ueber-uns/" },
+  ...canonical("/ueber-uns/"),
 };
 
 // Only verified facts. The 15 years is owner-confirmed (2026-11-01, see lib/business.ts);

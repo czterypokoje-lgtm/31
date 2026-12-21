@@ -20,8 +20,8 @@ export default function KeyHandoffSection() {
           </div>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <p className="text-eyebrow text-signal-orange mb-2">Bis die Tür wieder offen ist</p>
-          <h2 className="text-heading-2 text-frost mb-4">Vom Anruf bis zur geöffneten Tür.</h2>
+          <p className="text-eyebrow text-signal-orange mb-2">Direkt beim Inhaber</p>
+          <h2 className="text-heading-2 text-frost mb-4">Ein Ansprechpartner, ein besprochener Preis.</h2>
           <p className="text-body text-mist mb-8">
             {`${business.name} bespricht den Türzustand und den voraussichtlichen Gesamtpreis zuerst am Telefon, bevor ein Termin vereinbart wird.`}
           </p>
@@ -40,9 +40,9 @@ export default function KeyHandoffSection() {
                 style={{ fontFamily: 'var(--font-big-shoulders)' }}
                 className="block text-3xl font-black text-signal-orange"
               >
-                1
+                {business.familyBusinessYears}
               </span>
-              <span className="text-mono text-mist">fester Ansprechpartner</span>
+              <span className="text-mono text-mist">Jahre Familienbetrieb</span>
             </div>
           </div>
         </FadeIn>

@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Image from "next/image";
 import Link from "next/link";
 import credits from "@/../data/photo-credits.json";
@@ -9,7 +10,7 @@ export const metadata = {
   title: "Schließzylinder tauschen: Typen und Maße",
   description:
     "Was bei einem Zylindertausch zählt: Länge, Bauform und Schließfunktion. Beispiele für Zylindertypen, die bei einer Türöffnung vorkommen können.",
-  alternates: { canonical: "/schliesszylinder/" },
+  ...canonical("/schliesszylinder/"),
 };
 
 // The four photos the live page shows, in its order. The Europrofil padlock photo is

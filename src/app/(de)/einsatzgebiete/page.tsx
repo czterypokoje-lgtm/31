@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import Link from "next/link";
 import { locations } from "@/data/locations";
 import { business } from "@/lib/business";
@@ -9,7 +10,7 @@ export const metadata = {
   title: "Einsatzgebiete und Anfragen",
   description:
     "Türöffnung in Sindelfingen, Böblingen, Stuttgart und weiteren Städten der Region anfragen. Entfernungen zur Geschäftsanschrift im Überblick.",
-  alternates: { canonical: "/einsatzgebiete/" },
+  ...canonical("/einsatzgebiete/"),
 };
 
 export default function Page() {

@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -48,7 +49,7 @@ export async function generateMetadata({
       : l.distanceKm === 0
         ? `${s.name} in ${l.name}: Wir sind vor Ort in Sindelfingen. Türzustand und Gesamtkosten besprechen wir vor dem Auftrag.`
         : `${s.name} in ${l.name} anfragen. Türzustand, Anfahrt ab Sindelfingen (ca. ${l.distanceKm} km) und Gesamtkosten vor dem Auftrag besprechen.`,
-    alternates: { canonical: `/tueroeffnung/${stadt}/${dienst}/` },
+    ...canonical(`/tueroeffnung/${stadt}/${dienst}/`),
   };
 }
 
@@ -149,7 +150,7 @@ export default async function Page({
         </div>
       </section>
 
-      <Faq title={`Fragen zu ${s.shortName} in ${l.name}`} items={faqItems} />
+      <Faq title={`Fragen bei ${s.caseDat} in ${l.name}`} items={faqItems} />
 
       <section className="border-t border-line px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-5xl">

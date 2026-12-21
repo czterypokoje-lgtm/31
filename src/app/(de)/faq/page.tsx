@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import { Faq } from "@/components/Faq";
 import { allFaq } from "@/data/faq";
 import { CtaBand } from "@/components/CtaBand";
@@ -6,7 +7,7 @@ export const metadata = {
   title: "Fragen zur Türöffnung",
   description:
     "Antworten zu Türzustand, Kosten, Legitimation, Zylindertausch und Schlüsselverlust – die Fragen, die vor einer Türöffnung am häufigsten gestellt werden.",
-  alternates: { canonical: "/faq/" },
+  ...canonical("/faq/"),
 };
 
 export default function Page() {

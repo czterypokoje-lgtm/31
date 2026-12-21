@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { services, getService, isDoorLockout, hasCityPages } from "@/data/lockout";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: s?.title ?? s?.name,
     description: s?.metaDescription,
-    alternates: { canonical: `/leistungen/${slug}/` },
+    ...canonical(`/leistungen/${slug}/`),
   };
 }
 

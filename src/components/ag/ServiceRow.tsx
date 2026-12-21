@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from './ServiceRow.module.css';
 import { motion } from 'framer-motion';
 import { forwardRef } from 'react';
+import { fitFontSize } from '@/lib/fitText';
 
 // Wrap Link in a functional component that accepts ref for framer-motion
 const MotionLink = motion.create(
@@ -33,7 +34,12 @@ export default function ServiceRow({ category, title, description, price, href, 
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
       <span className={styles.category}>{category}</span>
-      <span className={styles.title}>{title}</span>
+      {/* The title cell is a size container so long German compounds
+          ("Mehrfachverriegelung") shrink to fit instead of widening the row or
+          breaking mid-word. 1em = the module's own responsive size. */}
+      <span className={styles.title} style={{ minWidth: 0, containerType: 'inline-size' }}>
+        <span style={{ display: 'block', fontSize: fitFontSize(title, '1em') }}>{title}</span>
+      </span>
       <span className={styles.meta}>
         <span className={styles.description}>{description}</span>
         <span className={styles.priceRow}>

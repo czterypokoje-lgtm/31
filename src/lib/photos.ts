@@ -7,6 +7,8 @@ type CityPhoto = {
   source: string;
   license: string;
   licenseUrl: string;
+  /** The business's own photo: credited as such, no external source or licence. */
+  own: boolean;
 };
 
 export const cityPhotos: Record<string, CityPhoto> = Object.fromEntries(
@@ -21,6 +23,7 @@ export const cityPhotos: Record<string, CityPhoto> = Object.fromEntries(
         source: p.source,
         license: p.license,
         licenseUrl: p.licenseUrl,
+        own: "own" in p && p.own === true,
       },
     ])
 );
